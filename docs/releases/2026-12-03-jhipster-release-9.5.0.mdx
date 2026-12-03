@@ -7,7 +7,7 @@ sidebar_class_name: hidden
 
 # JHipster release v9.5.0
 
-This is the last planned release of JHipster 9. It includes [32 closed issues and pull requests](https://github.com/jhipster/generator-jhipster/issues?q=is:closed+milestone:9.5.0) since [9.4.0](/2026/09/17/jhipster-release-9.4.0.html).
+This is the last planned release of JHipster 9: Spring Boot 4.2, about 30 fixes, and over 100 dependency updates since [9.4.0](/2026/09/17/jhipster-release-9.4.0.html).
 
 Want what's next? [JHipster 10.0.0-beta.0](/2026/12/03/jhipster-release-10.0.0-beta.0.html) is out today too. Please try it!
 
@@ -15,7 +15,11 @@ Want what's next? [JHipster 10.0.0-beta.0](/2026/12/03/jhipster-release-10.0.0-b
 
 * [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36579)
 * [Updated dependencies](https://github.com/jhipster/generator-jhipster/pull/36689), including Node.js 24.23.0 and Tomcat 11.0.29
-* Fixes for [the post-login redirect with OAuth2 and WebSockets](https://github.com/jhipster/generator-jhipster/pull/36558), [Angular microfrontend builds](https://github.com/jhipster/generator-jhipster/pull/36574), [Cypress on Chrome 158](https://github.com/jhipster/generator-jhipster/pull/36573), and [reactive Couchbase tests](https://github.com/jhipster/generator-jhipster/pull/36647)
+* `npm run try-it` builds and runs your production jar locally
+* Kubernetes fixes for Consul, MongoDB replica sets, PostgreSQL 18 and reactive PostgreSQL
+* Heroku deployments work again: prod secrets are set, jars deploy with Maven and Gradle, and Elasticsearch uses Elastic's add-on
+* Gradle's Liquibase tasks work again, and `liquibaseDiffChangelog` no longer drops your tables
+* Fixes for Elasticsearch startup and indexing, React and Angular microfrontends, [the post-login redirect with OAuth2 and WebSockets](https://github.com/jhipster/generator-jhipster/pull/36558), TextBlob fields on PostgreSQL, the Angular service worker, and [Cypress on Chrome 158](https://github.com/jhipster/generator-jhipster/pull/36573)
 
 ## Closed tickets and merged pull requests
 
