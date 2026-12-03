@@ -7,21 +7,15 @@ sidebar_class_name: hidden
 
 # JHipster release v9.5.0
 
-This is a minor release for JHipster v9.
+This is the last planned release of JHipster 9. It includes [32 closed issues and pull requests](https://github.com/jhipster/generator-jhipster/issues?q=is:closed+milestone:9.5.0) since [9.4.0](/2026/09/17/jhipster-release-9.4.0.html).
 
-It includes [32 closed issues and pull requests](https://github.com/jhipster/generator-jhipster/issues?q=is:closed+milestone:9.5.0) after the [9.4.0 release](/2026/09/17/jhipster-release-9.4.0.html).
-
-The headline is Spring Boot 4.2! This release also brings security fixes for generated apps: patched dependencies for several high-severity GitHub advisories, Tomcat 11.0.29, and Node.js 24.23.0.
+Want what's next? [JHipster 10.0.0-beta.0](/2026/12/03/jhipster-release-10.0.0-beta.0.html) is out today too. Please try it!
 
 ## What's new?
 
-* [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36579), with Spring Framework 7.1 and Spring Security 7.2
-* [Security updates for generated apps](https://github.com/jhipster/generator-jhipster/pull/36689): react-router 8.5.3, vite 8.4.0, vue-i18n 11.4.24, happy-dom 21.0.4 and lz4-java 1.15.0 fix high-severity advisories, and Tomcat is overridden to 11.0.29 because the 11.0.27 that Spring Boot 4.2.0 manages has known vulnerabilities
-* [Node.js 24.23.0](https://github.com/jhipster/generator-jhipster/pull/36689), for the http2 and tls fixes in the 24.22.1 and 24.22.3 security releases
-* [With OAuth2 and WebSockets, logging in with Keycloak takes you back to the app](https://github.com/jhipster/generator-jhipster/pull/36558) instead of `/api/account?continue` ([#36508](https://github.com/jhipster/generator-jhipster/issues/36508))
-* [Angular microfrontends build again](https://github.com/jhipster/generator-jhipster/pull/36574): the native federation orchestrator is pinned to 4.7.0, since newer versions broke the build
-* [Cypress 16.3.0](https://github.com/jhipster/generator-jhipster/pull/36573), which works with Chrome 158
-* [Reactive Couchbase apps no longer time out intermittently](https://github.com/jhipster/generator-jhipster/pull/36647) when the SDK parses a topology under BlockHound
+* [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36579)
+* [Updated dependencies](https://github.com/jhipster/generator-jhipster/pull/36689), including Node.js 24.23.0 and Tomcat 11.0.29
+* Fixes for [the post-login redirect with OAuth2 and WebSockets](https://github.com/jhipster/generator-jhipster/pull/36558), [Angular microfrontend builds](https://github.com/jhipster/generator-jhipster/pull/36574), [Cypress on Chrome 158](https://github.com/jhipster/generator-jhipster/pull/36573), and [reactive Couchbase tests](https://github.com/jhipster/generator-jhipster/pull/36647)
 
 ## Closed tickets and merged pull requests
 
