@@ -35,37 +35,11 @@ public static HttpHeaders generateSliceHttpHeaders(Slice<?> slice) {
 
 ```java
 @GetMapping("/<YourEntities>")
-public ResponseEntity<List<Repo>> getAllRepos(Pageable pageable)
-    throws URISyntaxException {
-    Slice<YourEntity> slice = repoRepository.findSliceBy(pageable);
+public ResponseEntity<List<YourEntity>> getAllYourEntities(Pageable pageable) {
+    Slice<YourEntity> slice = yourEntityRepository.findSliceBy(pageable);
     HttpHeaders headers = generateSliceHttpHeaders(slice);
     return new ResponseEntity<>(slice.getContent(), headers, HttpStatus.OK);
 }
 ```
 
-:::note
-
-The following client steps were written for the AngularJS client. In current Angular applications, the entity list computes `hasMorePage()` from the `next` link of the `Link` header and passes it to the `infinite-scroll` directive (`[infiniteScrollDisabled]="!hasMorePage()"`); adapt it to read the `X-Has-Next-Page` header instead.
-
-:::
-
-* Define new view model in `entity.controller.js`
-
-```js
-vm.hasNextPage = false;
-```
-
-* Extract HTTP header value from response and assign it to view model in
-
-```js
-function onSuccess(data, headers) {
-    vm.hasNextPage = headers('X-Has-Next-Page') === "true";
-    ...
-}
-```
-
-* Use view model with infinite-scroll plugin in `<your-entities>.html`
-
-```html
-<tbody infinite-scroll="vm.loadPage(vm.page + 1)" infinite-scroll-disabled="!vm.hasNextPage">
-```
+* In the client entity list, decide whether there is a next page from the `X-Has-Next-Page` header instead of the `next` link of the `Link` header (in Angular, `hasMorePage()`, which disables the `infinite-scroll` directive with `[infiniteScrollDisabled]="!hasMorePage()"`).
