@@ -5,7 +5,7 @@ last_update:
   date: 2026-09-27T00:00:00-00:00
 ---
 
-Visual Studio Code is an Open Source text editor made by Microsoft. It has excellent support for TypeScript, so many people want to use it for developing Angular 2 applications.
+Visual Studio Code is an Open Source text editor made by Microsoft. It has excellent support for TypeScript, so many people want to use it for developing Angular applications.
 
 ![Screenshot](/images/configuring_ide_visual_studio_code_1.png)
 
@@ -28,7 +28,7 @@ For all those tasks, use the terminal, for instance the internal terminal provid
 
 ## Application "hot restart" with Spring Boot devtools
 
-[Spring Boot devtools](https://docs.spring.io/spring-boot/docs/current/reference/html/using-boot-devtools.html) is configured by JHipster, and will "hot restart" your application when classes from your project are compiled. This is a must-have feature, as it makes your application updated on the fly.
+[Spring Boot devtools](https://docs.spring.io/spring-boot/reference/using/devtools.html) is configured by JHipster, and will "hot restart" your application when classes from your project are compiled. This is a must-have feature, as it makes your application updated on the fly.
 
 To use it within Visual Studio Code, you need to:
 
@@ -43,7 +43,7 @@ In the first terminal, your JHipster application should automatically redeploy, 
 Every generated Spring Boot application contains a `.devcontainer/` folder (`devcontainer.json` and a `Dockerfile`), so you can open the project inside a container with the [Dev Containers extension](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers). The container:
 
 - installs the Java and Node.js versions used by your application
-- installs recommended extensions (the Java and Spring Boot extension packs, Prettier, and ESLint and Vitest when the application has a client)
+- installs recommended extensions (the Java and Spring Boot extension packs, Prettier, and ESLint when the application has a client)
 - forwards the application ports (for instance 8080, and the client development server ports)
 - enables Docker-in-Docker, so the Docker Compose files in `src/main/docker` can be used from inside the container
 
