@@ -9,7 +9,7 @@ last_update:
 
 JHipster comes with an extensive set of tests, and each generated application has:
 
-* Unit tests using [JUnit 5](https://junit.org/junit5/).
+* Unit tests using [JUnit](https://junit.org/).
 * Integration tests using the Spring Test Context framework.
 * UI tests with [Vitest](https://vitest.dev/).
 * Architecture tests with [ArchUnit](https://www.archunit.org/).
@@ -55,7 +55,7 @@ UI tests come in two flavors with JHipster: unit tests with Vitest, and integrat
 
 ### Vitest
 
-UI unit tests are the `*.spec.ts` files located next to the code they test, in the `src/main/webapp` folder. They use [Vitest](https://vitest.dev/).
+UI unit tests are the `*.spec.ts` (and, with React, `*.spec.tsx`) files located next to the code they test, in the `src/main/webapp` folder. They use [Vitest](https://vitest.dev/).
 
 Those tests will mock up the access to the application's REST endpoints, so you can test your UI layer without having to launch the Java back-end.
 
