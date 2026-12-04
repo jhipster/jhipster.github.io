@@ -2,7 +2,7 @@
 title: LDAP Authentication
 slug: /tips/016_tip_ldap_authentication.html
 last_update:
-  date: 2019-11-11T22:22:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 __Tip submitted by [@mleneveut](https://github.com/mleneveut)__ updated by [@patrickjp93](https://github.com/patrickjp93)__
@@ -12,14 +12,15 @@ To add an LDAP authentication to your JHipster application, follow these steps :
 * Add the dependencies spring-ldap-core and spring-security-ldap. Example for gradle in build.gradle :
 
 ```
-compile group: 'org.springframework.security', name: 'spring-security-ldap', version: spring_security_version
+implementation "org.springframework.ldap:spring-ldap-core"
+implementation "org.springframework.security:spring-security-ldap"
 ```
 
 * Modify the SecurityConfiguration.java, add method configureGlobal(AuthenticationManagerBuilder auth) and getContextSource()
 * The following query strings should ideally be [encapsulated in environment variables](https://github.com/eugenp/tutorials/blob/master/spring-ldap/src/main/java/com/baeldung/ldap/javaconfig/AppConfig.java), or at the very least properties/yml files 
 
 ```java
-@Inject
+@Autowired
 public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
     auth.ldapAuthentication()
         .userSearchBase("o=myO,ou=myOu") //don't add the base
@@ -39,15 +40,6 @@ public LdapContextSource getContextSource() {
 
     return contextSource;
 }
-```
-
-* Modify the SecurityUtils.java, method getCurrentUserLogin()
-
-```java
-    } else if (authentication.getPrincipal() instanceof LdapUserDetails) {
-    	LdapUserDetails ldapUser = (LdapUserDetails) authentication.getPrincipal();
-    	return ldapUser.getUsername();
-    }
 ```
 
 * Add a new CustomAuthenticationManager class which implements the AuthenticationManager interface and override the authentication method in order to force the authentication process to authenticate the user through LDAP.
