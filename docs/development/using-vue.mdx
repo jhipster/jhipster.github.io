@@ -12,8 +12,6 @@ This section refers to the JavaScript library **Vue.js**.
 
 The JHipster client code can be found under `src/main/webapp`.
 
-Please read this guide first if you have any question on our application structure, file names, TypeScript conventions...
-
 Note that we use TypeScript in our generated Vue application, with components written using `defineComponent` and the [Composition API](https://vuejs.org/guide/extras/composition-api-faq.html) (`setup()`).
 
 For Vue routes we follow a dash cased naming convention so that the URLs are clean and consistent.
@@ -36,7 +34,7 @@ webapp
 │   ├── main.ts                     - Index script, application entrypoint
 │   ├── store.ts                    - Exports the Pinia stores
 │   └── shims-vue.d.ts
-├── content                         - Contains your static files such as images and fonts
+├── content                         - Contains your static files such as images
 ├── i18n                            - Translation files
 ├── swagger-ui                      - Swagger UI front-end
 ├── 404.html                        - 404 page
@@ -92,9 +90,9 @@ The application will use the stores to maintain:
 
 JHipster uses the [Vue router](https://router.vuejs.org/) to organize the differents parts of your application.
 
-When it comes to routes that require authentication, the meta `authorities` is used on desired route. This component will prevent any unauthenticated or unauthorized user from accessing a route.
+When it comes to routes that require authentication, the meta `authorities` is used on desired route. The router guard will prevent any unauthenticated or unauthorized user from accessing a route.
 
-Here is an example of PrivateRoute usage:
+Here is an example of `authorities` usage:
 
 ```ts
 const Routes = () => [{
