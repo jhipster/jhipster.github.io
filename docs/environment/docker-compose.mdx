@@ -58,7 +58,7 @@ However in a local environment, this might fail your build if jib cannot access 
 
 Type: `npm run java:docker:prod -- --offline`
 
-If jib has not already pulled the base Docker image in its cache, to do it, you need to modify the pom.xml (in case of Maven) or the docker.gradle (in case of Gradle) by adding `docker://` as prefix of your base image (at the "image" tag, nested in the "from" tag).
+If jib has not already pulled the base Docker image in its cache, to do it, you need to modify the pom.xml (in case of Maven) or the `buildSrc/src/main/groovy/jhipster.docker-conventions.gradle` (in case of Gradle) by adding `docker://` as prefix of your base image (at the "image" tag, nested in the "from" tag).
 
 Example: `docker://imagename:latest`
 In this way jib puts the image present in your local docker daemon in its cache.
@@ -89,7 +89,7 @@ This will generate a global Docker Compose configuration, type `docker compose u
 
 In the case of a microservice architecture, this configuration will also pre-configure Consul or JHipster Registry, that will configure your services automatically:
 
-- Those services will wait until the Consul (or JHipster Registry) is running to start. This can be configured in your `bootstrap-prod.yml` file using the `spring.cloud[.consul].config.fail-fast` and `spring.cloud[.consul].config.retry` keys.
+- Those services will wait until the Consul (or JHipster Registry) is running to start. This can be configured in your `bootstrap-prod.yml` file using the `spring.cloud.consul.config.fail-fast` and `spring.cloud.consul.retry` keys (`spring.cloud.config.fail-fast` and `spring.cloud.config.retry` with the JHipster Registry).
 - The registry will configure your applications, for example it will share the JWT secret token between all services.
 - Scaling each service is done using Docker Compose, for example type `docker compose up -d --scale test=4` to have 4 instances of application "test" running. Those instances will be automatically load-balanced by the gateway(s), and will automatically join the same Hazelcast cluster (if Hazelcast is your Hibernate 2nd-level cache).
 
@@ -254,17 +254,11 @@ Be careful! All data will be deleted:
 
 <h2 id="memory-tweaking">Memory Tweaking</h2>
 
-In order to optimize memory usage for applications running in the container, you can setup Java memory parameters on `Dockerfile` or `docker-compose.yml`
-
-### Adding memory parameters to Dockerfile
-
-Set the environment variable.
-
-ENV JAVA_OPTS=-Xmx512m -Xms256m
+In order to optimize memory usage for applications running in the container, you can setup Java memory parameters on `docker-compose.yml`
 
 ### Adding memory parameters to docker-compose.yml
 
-This solution is desired over Dockerfile. In this way, you have a single control point for your memory configuration on all containers that compose your application.
+In this way, you have a single control point for your memory configuration on all containers that compose your application.
 
 Add the `JAVA_OPTS` into `environment` section.
 
@@ -284,7 +278,7 @@ environment:
 
 ## Disabling
 
-Add to src/main/resources/application.yml or application-dev.yml depending on your application configuration.
+Add to src/main/resources/config/application.yml or application-dev.yml depending on your application configuration.
 
 ```yaml
 spring:
