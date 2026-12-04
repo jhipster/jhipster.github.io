@@ -37,7 +37,7 @@ _Goal:_ If you want to eliminate the possibility that users can create accounts 
 
 ```html
 <div class="alert alert-warning">
-  <span jhiTranslate="global.messages.info.register.noaccount">You don't have an account yet?</span>&nbsp;
+  <span jhiTranslate="global.messages.info.register.noaccount">You don&apos;t have an account yet?</span>&nbsp;
   <a class="alert-link" routerLink="/account/register" jhiTranslate="global.messages.info.register.link">Register a new account</a>
 </div>
 ```
@@ -57,7 +57,7 @@ _Goal:_ If you want to eliminate the possibility that users can create accounts 
 
 ```html
 <div class="alert alert-warning">
-  <span jhiTranslate="global.messages.info.register.noaccount">You don't have an account yet?</span>
+  <span jhiTranslate="global.messages.info.register.noaccount">You don&apos;t have an account yet?</span>
   <a class="alert-link" routerLink="/account/register" jhiTranslate="global.messages.info.register.link">Register a new account</a>
 </div>
 ```
@@ -135,8 +135,8 @@ _Goal:_ If you want to eliminate the possibility that users can create accounts 
 
 ```html
 <div class="alert alert-warning" v-if="!authenticated">
-  <span>{{ t$('global.messages.info.register.noaccount') }}</span>
-  <router-link class="alert-link ms-1" to="/register">{{ t$('global.messages.info.register.link') }}</router-link>
+  <span>{{ t$('global.messages.info.register.noaccount') }}</span>&nbsp;
+  <router-link class="alert-link" to="/register">{{ t$('global.messages.info.register.link') }}</router-link>
 </div>
 ```
 
@@ -146,7 +146,7 @@ _Goal:_ If you want to eliminate the possibility that users can create accounts 
 <div>
   <b-alert :model-value="true" variant="warning">
     <span>{{ t$('global.messages.info.register.noaccount') }}</span>
-    <b-link to="/register" class="alert-link ms-1">{{ t$('global.messages.info.register.link') }}</b-link>
+    <b-link to="/register" class="alert-link">{{ t$('global.messages.info.register.link') }}</b-link>
   </b-alert>
 </div>
 ```
