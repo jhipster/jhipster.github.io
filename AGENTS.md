@@ -14,10 +14,11 @@ Historical content is the exception. It records the past and must not be edited 
 
 - `docs/releases/` — release notes, one file per release (`YYYY-MM-DD-jhipster-release-X.Y.Z.mdx`, served at
   `/YYYY/MM/DD/jhipster-release-X.Y.Z.html`), a few other dated announcements, and the `index.mdx` listing. They
-  are hidden from the sidebar. Do not edit them. The only exception is a link to a page that was removed from
-  the current documentation: point it to the documentation archived for that release (for example,
-  `https://www.jhipster.tech/documentation-archive-v6-to-v7/v7.0.0-beta.0/tips/033_tip_v7_upgrade.html` in the
-  7.0.0-beta.0 release note).
+  are hidden from the sidebar. A new release adds a new note here; existing notes are not edited, except for
+  the smallest change that keeps the build passing. For a link to a page that was removed or renamed in the
+  current documentation, point it to the documentation archived for that release (for example,
+  `https://www.jhipster.tech/documentation-archive-v1-to-v5/v2.19.0/using_angularjs.html` in the 2.19.0 release
+  note).
 - The documentation archive, https://www.jhipster.tech/documentation-archive/ — a snapshot of the documentation
   for each release, served at `/documentation-archive/v<version>/` and built from the
   [jhipster/documentation-archive](https://github.com/jhipster/documentation-archive) repository. Older versions
@@ -30,22 +31,28 @@ the current documentation and sets `noIndex`. Leave that mode in place.
 ## Commands in the documentation
 
 When a page explains how to run, test, package or start something in a generated application, use the npm
-scripts that the application defines, such as `npm start`, `npm run backend:unit:test`, `npm run java:jar:prod`
-or `npm run docker:db:up`. Do not use the underlying build-tool command, such as `./mvnw`, `./gradlew`,
-`ng serve` or `docker compose -f src/main/docker/...`. The scripts work the same for Maven and Gradle and for
-every client framework, and the generator can change what they run without the documentation changing.
-Check that a script exists in the generator before naming it. Use a raw command only when no script covers
-it, or when the page is specifically about that tool.
+scripts that the application defines, such as `npm run app:start`, `npm run backend:unit:test`,
+`npm run java:jar:prod` or `npm run docker:db:up`. `npm start` only starts the client development server, and
+applications without a client don't have it. Do not use the underlying build-tool command, such as `./mvnw`,
+`./gradlew`, `ng serve` or `docker compose -f src/main/docker/...`: the generator can change what the scripts run
+without the documentation changing. Scripts do not always behave the same for Maven and Gradle (arguments after
+`--` depend on the build tool), so check in the generator that a script exists and what it runs before naming
+it. Use a raw command only when no script covers it, or when the page is specifically about that tool.
 
 ## Removing a page
 
 - Delete the file and remove it from `sidebars.ts` and from any page that lists it.
-- Add a redirect from the old URL to the closest current page in `redirects.config.ts`.
+- Add a redirect from the old URL to the closest current page in `redirects.config.ts`, and point existing
+  redirects whose target is the removed page to that same page: a redirect to a path that does not exist fails
+  the build.
 - The build fails on broken links (`onBrokenLinks: 'throw'`), and redirects do not count as existing pages. Fix
   links to the removed page in the current documentation. In release notes, point each link to the archived
-  documentation of that release. Check that the archived URL exists: versions 1 to 5 are under
-  `/documentation-archive-v1-to-v5/`, 6 and 7 under `/documentation-archive-v6-to-v7/`, and later versions under
-  `/documentation-archive/`. Old archives often use `.html` file names instead of the current slugs.
+  documentation of that release, written as a full `https://www.jhipster.tech/documentation-archive.../` URL (a
+  root-relative link is checked against this site's routes and breaks the build). Check that the archived URL
+  exists: versions 0.17 to 5 are under `documentation-archive-v1-to-v5/`, 6 and 7 under
+  `documentation-archive-v6-to-v7/`, and later versions under `documentation-archive/`. Some releases have no
+  archive (for example 7.7.0, 7.8.x, 8.0.0-beta.1 and 8.0.0-beta.2): use the closest archived release. Old archives
+  often use `.html` file names instead of the current slugs.
 
 ## Building
 
