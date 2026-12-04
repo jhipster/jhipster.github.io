@@ -5,7 +5,7 @@ last_update:
   date: 2022-01-21T00:00:00-00:00
 ---
 
-This guide show how to deploy your JHipster application to AWS using [CloudCaptain](https://cloudcaptain.sh/).
+This guide shows how to deploy your JHipster application to AWS using [CloudCaptain](https://cloudcaptain.sh/).
 
 [![CloudCaptain](/images/logo/logo-cloudcaptain.png)](https://cloudcaptain.sh/)
 
@@ -43,7 +43,7 @@ AWS infrastructure (instances, security groups, Elastic IPs, ELBs, MySQL or Post
 Creating jhipster ...
 Mapping jhipster-dev-myuser.boxfuse.io to 127.0.0.1 ...
 Created App jhipster (single-instance / postgresql)
-Fusing Image for jhipster-1.0.war (JHipster) ...
+Fusing Image for jhipster-1.0.jar (JHipster) ...
 Image fused in 00:05.036s (96301 K) -> myuser/jhipster:1.0
 Pushing myuser/jhipster:1.0 ...
 Verifying myuser/jhipster:1.0 ...
@@ -70,14 +70,14 @@ Deployment completed successfully. myuser/jhipster:1.0 is up and running at http
 ```
 
 Note that you didn't need to explicitly specify things like ports, healthcheck urls or database types. By default CloudCaptain auto-discovers those
-from your JHipster war based on your `application-prod.yml` file and the included jars. 
+from your JHipster jar based on your `application-prod.yml` file and the included jars. 
 You can override those auto-discovered settings if you want to, but in most cases you won't need to.
 
 
 ## Deploying updates
 
 To deploy an update to an existing application follow the preparation and deploy steps outlined above. All updates
-are performed as zero downtime-blue deployments.
+are performed as zero-downtime blue/green deployments.
 
 
 ## More information
