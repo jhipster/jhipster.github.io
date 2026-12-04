@@ -21,7 +21,7 @@ You can choose to generate only a JHipster back-end or JHipster front-end applic
 - `jhipster --skip-client` will only generate a back-end application (this is typically what JHipster microservices are)
 - `jhipster --skip-server [options]` will only generate a front-end application (e.g. `jhipster --skip-server --db=sql --auth=jwt`)
 
-This should only work well for monoliths, as this doesn't make much sense for microservices (which have no front-end anyway) and gateways (which are monoliths with the Spring Cloud Gateway service enabled).
+This should only work well for monoliths, as this doesn't make much sense for microservices and gateways (which are monoliths with the Spring Cloud Gateway service enabled).
 
 
 ## Directory layout
@@ -45,9 +45,8 @@ Once the front-end and back-end have been separated, the issue will be how to ha
 
 - All API calls will use a `/api` prefix. There is also a specific `SERVER_API_URL` constant that can enrich this prefix. It is defined in the `define` section of `angular.json` (or in `build-plugins/define-esbuild.ts`) for Angular, and in the `define` section of `vite.config.ts` (or `rsbuild.config.ts`) for React and Vue. For example, you can use `"http://api.jhipster.tech:8081/"` as a back-end API server (If you do this, please read our documentation on CORS below).
 - `/index.html` should not be cached by the browser or server.
-- Calls to `/` that serve static assets (from the front-end) `/app` (which contains the client-side application) and `/content` (which contains the static content, like images and CSS) should be cached in production, as those assets are hashed.
-- Calls to `/i18n` can be cached but files itsefs not are hashed, url query string are used
-- Calls to a non-existent route should forward the request to `index.html`. This is normally handled in the backend through `SpaWebFilter`. When deploying the client separately, this needs to be configured.  See the [Angular](https://angular.io/guide/deployment#server-configuration) or [React](https://facebook.github.io/create-react-app/docs/deployment) documentation for several examples.
+- Calls to `/` that serve static assets (from the front-end) and `/content` (which contains the static content, like images and CSS) should be cached in production, as those assets are hashed.
+- Calls to a non-existent route should forward the request to `index.html`. This is normally handled in the backend through `SpaWebFilter`. When deploying the client separately, this needs to be configured.  See the [Angular](https://angular.dev/tools/cli/deployment#server-configuration) documentation for several examples.
 
 
 ## Using the dev server proxy
@@ -79,7 +78,6 @@ This configuration will change depending on your specific use-case, so this cann
 Create a `src/main/docker/nginx.yml` Docker Compose file:
 
 ```yaml
-version: '2'
 services:
   nginx:
     image: nginx:1.15-alpine
@@ -115,9 +113,6 @@ server {
     }
     location /v3/api-docs {
         proxy_pass http://api.jhipster.tech:8081/v3/api-docs;
-    }
-    location /auth {
-        proxy_pass http://api.jhipster.tech:8081/auth;
     }
 
     location / {
