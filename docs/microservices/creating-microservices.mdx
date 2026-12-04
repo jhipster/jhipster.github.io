@@ -5,11 +5,11 @@ last_update:
   date: 2026-09-27T00:00:00-00:00
 ---
 
-Microservices are a type of JHipster application, that have no front-end (the Angular front-end must be generated on a [gateway](/api-gateway/)), and which work with the [Consul](/consul/) to be configured, discovered, and managed.
+Microservices are a type of JHipster application, that have no front-end (the front-end must be generated on a [gateway](/api-gateway/), unless the microservice is a [microfrontend](#microfrontends)), and which work with [Consul](/consul/) to be configured, discovered, and managed.
 
 ## Entities in a microservices architecture
 
-The User entity is not generated in a microservice when using JWT or DTO. When OAuth 2.0 is used, there is a mechanism in the microservice to extract user data from the token and save it to the microservice's database. So for JWT and DTO you can not use and/or define a relationship with the User entity because it exists only in the gateway's database.
+The User entity is not generated in a microservice when using JWT. When OAuth 2.0 is used, there is a mechanism in the microservice to extract user data from the token and save it to the microservice's database. So for JWT you can not use and/or define a relationship with the User entity because it exists only in the gateway's database.
 
 Relationships between entities from different microservices are not supported.
 
@@ -19,7 +19,7 @@ For entities in a microfrontend see [Microfrontends](#microfrontends).
 
 Using the [entity sub-generator](/creating-an-entity/) works a little bit differently in a microservices architecture, as the front-end and the back-end codes are not located in the same application.
 
-First, generate the entities in the microservice applications: this works as usual, and you can also use [JHipster UML](/jhipster-uml/) or [JDL Studio](https://start.jhipster.tech/jdl-studio/) to help you generate complex entities and relationships. As microservices don't have a front-end, no UI code will be generated.
+First, generate the entities in the microservice applications: this works as usual, and you can also use [JDL Studio](https://start.jhipster.tech/jdl-studio/) to help you generate complex entities and relationships. As microservices don't have a front-end, no UI code will be generated.
 
 Then, on the gateway(s), run the entity sub-generator again. A new question will appear at the beginning, which is specific to gateways:
 
