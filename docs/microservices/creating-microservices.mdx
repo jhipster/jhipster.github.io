@@ -2,14 +2,14 @@
 title: Creating microservices
 slug: /creating-microservices/
 last_update:
-  date: 2024-06-03T00:00:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
-Microservices are a type of JHipster application, that have no front-end (the Angular front-end must be generated on a [gateway](/api-gateway/)), and which work with the [Consul](/consul/) to be configured, discovered, and managed.
+Microservices are a type of JHipster application, that have no front-end (the front-end must be generated on a [gateway](/api-gateway/), unless the microservice is a [microfrontend](#microfrontends)), and which work with [Consul](/consul/) to be configured, discovered, and managed.
 
 ## Entities in a microservices architecture
 
-The User entity is not generated in a microservice when using JWT or DTO. When OAuth 2.0 is used, there is a mechanism in the microservice to extract user data from the token and save it to the microservice's database. So for JWT and DTO you can not use and/or define a relationship with the User entity because it exists only in the gateway's database.
+The User entity is not generated in a microservice when using JWT. When OAuth 2.0 is used, there is a mechanism in the microservice to extract user data from the token and save it to the microservice's database. So for JWT you can not use and/or define a relationship with the User entity because it exists only in the gateway's database.
 
 Relationships between entities from different microservices are not supported.
 
@@ -28,7 +28,7 @@ Then, on the gateway(s), run the entity sub-generator again. A new question will
 
 ## Microfrontends
 
-JHipster's microfrontends implementation uses [Module Federation](https://module-federation.io/) and allows the frontend entities implementation to be located in the microservice instead of in the gateway.
+JHipster's microfrontends implementation uses [Native Federation](https://www.npmjs.com/package/@angular-architects/native-federation) with Angular and [Module Federation](https://module-federation.io/) with React and Vue, and allows the frontend entities implementation to be located in the microservice instead of in the gateway.
 
 A gateway is still required to be running in development due to the authentication process.
 
