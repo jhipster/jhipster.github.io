@@ -18,7 +18,7 @@ window.__env = window.__env || {};
 window.__env.myDynamicVariable = 'http://127.0.0.1:8090';
 ```
 
-The code below creates a global `__env` variable if not already declared.
+The code above creates a global `__env` variable if not already declared.
 
 it can be accessed in your angular files but we recommend exposing it through constants.ts like this:
 ```typescript
@@ -47,5 +47,3 @@ We recommend adding the file to the `ignores` of `eslint.config.ts` for the clea
 ```
 'src/main/webapp/env.js'
 ```
-
-Next step is to work on a blueprint that does all of this.
