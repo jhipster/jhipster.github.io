@@ -28,7 +28,7 @@ Authentication successful.
 > This means you will need a properly [verified Heroku account](https://devcenter.heroku.com/articles/account-verification)
 > and deploying an application using the smallest dyno options and the smallest Postgres size will cost you around **$12 per month**.
 
-The Heroku sub-generator creates an application using [free dynos](https://devcenter.heroku.com/articles/dyno-types) with add-ons matching your selected configuration.
+The Heroku sub-generator creates an application with add-ons matching your selected configuration.
 
 We support the following addons:
 
@@ -36,7 +36,7 @@ We support the following addons:
 * [JawsDB](https://elements.heroku.com/addons/jawsdb) when using MySQL or MariaDB
 * [Heroku Redis](https://elements.heroku.com/addons/heroku-redis) when [using Redis](/using-cache/#caching-with-redis)
 * [MemCachier](https://elements.heroku.com/addons/memcachier) when [using Memcached](/using-cache/#caching-with-memcached)
-* [Bonsai Elasticsearch](https://elements.heroku.com/addons/bonsai) when [using Elasticsearch](/using-elasticsearch/)
+* [Elastic's add-on (paid)](https://elements.heroku.com/addons/foundelasticsearch) when [using Elasticsearch](/using-elasticsearch/), if you choose it instead of your own Elasticsearch
 
 
 To deploy your application to Heroku, run this command:
@@ -49,7 +49,7 @@ This should package your application in "production" mode, create an Heroku appl
 
 :::note
 
-That if your application uses Eureka for service discovery, you will be prompted to provide a JHipster Registry URL. Scroll down to learn how to do this.
+That if your application uses Eureka for service discovery, you will be prompted for the name of your JHipster Registry Heroku application and its credentials. Scroll down to learn how to do this.
 
 :::
 
@@ -103,35 +103,10 @@ If you have not, you will need to follow the [instructions for creating a Heroku
 
 #### Using jar option
 
-When you selected to deploy an executable jar you need to create the updated jar and deploy the new file to Heroku.
-
-##### Preparing a new jar
-
-When your application is already deployed, you can prepare a new deployment with:
+When you selected to deploy an executable jar, run the sub-generator again to deploy the updated application: it builds the jar with `npm run java:jar:prod` and deploys it with the Heroku Maven or Gradle plugin.
 
 ```shell
-npm run java:jar:prod
-```
-
-##### Pushing to production
-
-:::info
-
-This assumes you have run the generator on the machine you are executing this command from.
-If you have not, you will need to follow the instructions for installing the [Heroku Java CLI](https://devcenter.heroku.com/articles/deploying-executable-jar-files).
-
-:::
-
-To push to production, type:
-
-```shell
-heroku deploy:jar target/*.jar
-```
-
-Or when using gradle:
-
-```shell
-heroku deploy:jar build/libs/*jar
+jhipster heroku
 ```
 
 
@@ -239,8 +214,6 @@ Now you should be able to open your app, click the **sign in** link, and authent
 heroku open --remote docker
 ```
 
-**NOTE**: You will **NOT** be able to login to your JHipster app using the admin account the Okta add-on provisions. To make sure you're not logged in with that account, we suggest you use a new private window to log in.
-
 If you test your Dockerized JHipster app on [securityheaders.com](https://securityheaders.com), you'll see it scores an **A**!
 
 
@@ -250,7 +223,7 @@ JHipster microservices require Consul or JHipster Registry as described in the [
 
 [![Deploy to Heroku](https://camo.githubusercontent.com/c0824806f5221ebb7d25e559568582dd39dd1170/68747470733a2f2f7777772e6865726f6b7563646e2e636f6d2f6465706c6f792f627574746f6e2e706e67)](https://dashboard.heroku.com/new?&template=https%3A%2F%2Fgithub.com%2Fjhipster%2Fjhipster-registry)
 
-Once the registry is deployed, you can run the `jhipster heroku` command against your microservice or gateway. The Heroku sub-generator will prompt you for the URL of your registry, which will be in the form `https://[appname].herokuapp.com`.
+Once the registry is deployed, you can run the `jhipster heroku` command against your microservice or gateway. The Heroku sub-generator will prompt you for the name of your registry's Heroku application and its credentials.
 
 A registry running on Heroku has a few limitations, including:
 
@@ -259,7 +232,7 @@ A registry running on Heroku has a few limitations, including:
 
 ### Using security with your JHipster Registry on Heroku
 
-To get the automatically-generated admin password on the JHipster Registry, type:
+To get the admin password of the JHipster Registry, type:
 
 ```shell
 heroku config:get JHIPSTER_PASSWORD
@@ -282,22 +255,7 @@ heroku pg:psql -c "update databasechangeloglock set locked=false;"
 
 Heroku has a default boot-timeout limit of 90 seconds. If your app takes longer than this, Heroku will stop the process, which may leave the database in a locked state. If the problem is persistent, try contacting [Heroku Support](http://help.heroku.com) to request a longer boot limit for your app.
 
-### Using Elasticsearch
-
-The Bonsai used addon with the free sandbox plan does [only support Elasticsearch 7.10.x](https://docs.bonsai.io/article/139-which-versions-bonsai-supports).
-This might lead to some [incompatibilities](https://github.com/jhipster/generator-jhipster/issues/10003) depending in the Spring Data and [JHipster versions you are using](https://github.com/jhipster/generator-jhipster/issues/18650). 
-JHipster [enforces bonsai compatible Elasticsearch](https://github.com/jhipster/generator-jhipster/pull/18774) dependencies (e.g. clients) when deploying to Heroku. 
-
-:::warning
-
-If you are willing to use a **paid** addon you can use the [official Elastic Cloud integration](https://devcenter.heroku.com/articles/foundelasticsearch) to get access to the latest Elasticsearch version and features.
-
-:::
-
-
 ## More information
 
-* [Example Application](https://github.com/kissaten/jhipster-example)
 * [Spring Boot Heroku documentation](https://docs.spring.io/spring-boot/docs/current/reference/html/deployment.html#cloud-deployment-heroku)
-* [Heroku free dyno documentation](https://devcenter.heroku.com/articles/free-dyno-hours)
 * [Heroku Java support documentation](https://devcenter.heroku.com/articles/java-support#supported-java-versions)
