@@ -10,7 +10,7 @@ last_update:
 Angular is using TypeScript instead of JavaScript, and as a result some specific tooling is necessary to work efficiently with it. Our [development](/development) workflow for an Angular 2+ application is as below.
 
 1. When you generate an application the files are created and at the end of generation `npm install` task is triggered.
-2. Now run `npm run app:start` to launch the application server and it should be available at [localhost:8080](localhost:8080). The build compiles the client side code with the `webapp:build` task into `target/classes/static` or `build/generated/webapp` based on the build tool (Maven or Gradle) selected, and the application server serves it.
+2. Now run `npm run app:start` to launch the application server and it should be available at [localhost:8080](http://localhost:8080). The build compiles the client side code with the `webapp:build` task into `target/classes/static` or `build/generated/webapp` based on the build tool (Maven or Gradle) selected, and the application server serves it.
 3. Now run `npm start` in a new terminal to launch the Angular CLI dev server on [localhost:4200](http://localhost:4200). This will take care of compiling your TypeScript code, and automatically reloading your browser.
 
 If you start making changes to the client side code without having `npm start` running, nothing will be reflected as the changes are not compiled so you need to either run `npm run webapp:build` manually after changes or have `npm start`  running.
@@ -21,12 +21,12 @@ You can also force Maven to run the `webapp:build` task while starting by passin
 
 Other available npm commands can be found in the `scripts` section of your project's `package.json` file.
 
-- To work on your code in your browser, we recommend using [Angular DevTools](https://angular.io/guide/devtools). Angular DevTools is a browser extension that provides debugging and profiling capabilities for Angular applications (**Note** Angular DevTools supports Angular v12 and later).
+- To work on your code in your browser, we recommend using [Angular DevTools](https://angular.dev/tools/devtools). Angular DevTools is a browser extension that provides debugging and profiling capabilities for Angular applications (**Note** Angular DevTools supports Angular v12 and later).
 
 
 ## Project Structure
 
-The JHipster client code can be found under `src/main/webapp`, and follows closely the  [Angular style guide](https://angular.io/guide/styleguide). Please read this guide first if you have any question on our application structure, file names, TypeScript conventions...
+The JHipster client code can be found under `src/main/webapp`, and follows closely the  [Angular style guide](https://angular.dev/style-guide). Please read this guide first if you have any question on our application structure, file names, TypeScript conventions...
 
 This style guide is endorsed by the Angular team, and provides best practices that every Angular project should follow.
 
@@ -104,7 +104,7 @@ Please note that the default language translations would be based on what you ha
 
 ## Authorizations
 
-JHipster uses [the Angular router](https://angular.io/docs/ts/latest/guide/router.html) to organize the different parts of your client application.
+JHipster uses [the Angular router](https://angular.dev/guide/routing) to organize the different parts of your client application.
 
 For each state, the required authorities are listed in the state's data, and when the authority list is empty it means that the state can be accessed anonymously.
 
@@ -187,7 +187,7 @@ The build uses the Angular CLI esbuild-based builders, extended with [custom-esb
 
 ### Overview
 
-[Angular CLI](https://cli.angular.io/) is a tool to develop, scaffold and maintain Angular applications. JHipster generates the Angular CLI configuration file, so the Angular CLI workflows work with JHipster.
+[Angular CLI](https://angular.dev/tools/cli) is a tool to develop, scaffold and maintain Angular applications. JHipster generates the Angular CLI configuration file, so the Angular CLI workflows work with JHipster.
 
 This integration is done by generating a `angular.json` file in the application root folder and adding its dependencies in the `package.json` file.
 
@@ -221,15 +221,15 @@ You can find all possible blueprints in the table below:
 
 Scaffold  | Usage
 ---       | ---
-[Component](https://github.com/angular/angular-cli/wiki/generate-component) | `ng g component my-new-component`
-[Directive](https://github.com/angular/angular-cli/wiki/generate-directive) | `ng g directive my-new-directive`
-[Pipe](https://github.com/angular/angular-cli/wiki/generate-pipe)           | `ng g pipe my-new-pipe`
-[Service](https://github.com/angular/angular-cli/wiki/generate-service)     | `ng g service my-new-service`
-[Class](https://github.com/angular/angular-cli/wiki/generate-class)         | `ng g class my-new-class`
-[Guard](https://github.com/angular/angular-cli/wiki/generate-guard)         | `ng g guard my-new-guard`
-[Interface](https://github.com/angular/angular-cli/wiki/generate-interface) | `ng g interface my-new-interface`
-[Enum](https://github.com/angular/angular-cli/wiki/generate-enum)           | `ng g enum my-new-enum`
-[Module](https://github.com/angular/angular-cli/wiki/generate-module)       | `ng g module my-module`
+[Component](https://angular.dev/cli/generate/component) | `ng g component my-new-component`
+[Directive](https://angular.dev/cli/generate/directive) | `ng g directive my-new-directive`
+[Pipe](https://angular.dev/cli/generate/pipe)           | `ng g pipe my-new-pipe`
+[Service](https://angular.dev/cli/generate/service)     | `ng g service my-new-service`
+[Class](https://angular.dev/cli/generate/class)         | `ng g class my-new-class`
+[Guard](https://angular.dev/cli/generate/guard)         | `ng g guard my-new-guard`
+[Interface](https://angular.dev/cli/generate/interface) | `ng g interface my-new-interface`
+[Enum](https://angular.dev/cli/generate/enum)           | `ng g enum my-new-enum`
+[Module](https://angular.dev/cli/generate/module)       | `ng g module my-module`
 
 
 ### Test
@@ -254,4 +254,4 @@ npm start
 
 ### Conclusion
 
-For more information about the Angular CLI, please visit the official website [https://cli.angular.io/](https://cli.angular.io/)
+For more information about the Angular CLI, please visit the official website [https://angular.dev/tools/cli](https://angular.dev/tools/cli)
