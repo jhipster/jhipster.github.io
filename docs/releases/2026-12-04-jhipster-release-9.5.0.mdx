@@ -1,0 +1,104 @@
+---
+title: Release 9.5.0
+slug: /2026/12/04/jhipster-release-9.5.0.html
+displayed_sidebar: docsSidebar
+sidebar_class_name: hidden
+---
+
+# JHipster release v9.5.0
+
+This is the last planned release of JHipster 9: Spring Boot 4.2, about 30 fixes, and over 100 dependency updates since [9.4.0](/2026/09/17/jhipster-release-9.4.0.html).
+
+## What's new?
+
+Most of this release fixes problems that show up after you generate an app: in deployments, database migrations, and microfrontends. Spring Boot 4.2 also moves your apps past three Spring security advisories from November.
+
+- [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36579)
+- [Updated dependencies](https://github.com/jhipster/generator-jhipster/pull/36689), including Node.js 24.23.0 and Tomcat 11.0.29
+- `npm run try-it` builds and runs your production jar locally
+- Kubernetes fixes for Consul, MongoDB replica sets, PostgreSQL 18 and reactive PostgreSQL
+- Heroku deployments work again: prod secrets are set, jars deploy with Maven and Gradle, and Elasticsearch uses Elastic's add-on
+- Gradle's Liquibase tasks work again, and `liquibaseDiffChangelog` no longer drops your tables
+- [Security fixes](https://github.com/jhipster/generator-jhipster/pull/36718): generated apps start the JVM with `-XX:-UseBASE64Intrinsics`, which protects against CVE-2026-114938 on JDKs older than 17.0.21.1, 21.0.13.1 and 25.0.5.1, error responses are generic, and passwords are limited to what BCrypt accepts
+- Fixes for Elasticsearch startup and indexing, React and Angular microfrontends, [the post-login redirect with OAuth2 and WebSockets](https://github.com/jhipster/generator-jhipster/pull/36558), TextBlob fields on PostgreSQL, the Angular service worker, [Cypress on Chrome 158](https://github.com/jhipster/generator-jhipster/pull/36573), service discovery in Docker Compose and Kubernetes deployments, and SQL Server integration tests
+
+## Closed tickets and merged pull requests
+
+As always, **[you can check all closed tickets and merged pull requests here](https://github.com/jhipster/generator-jhipster/issues?q=is:closed+milestone:9.5.0)**.
+
+## How to install
+
+To install JHipster v9.5.0 using NPM:
+
+```
+npm install -g generator-jhipster@9.5.0
+```
+
+It is also available using the JHipster Docker image, as it is automatically built from our source code.
+
+- [Docker Hub](https://hub.docker.com/r/jhipster/jhipster)
+- [JHipster Online](https://start.jhipster.tech)
+
+## How to upgrade
+
+**Automatic upgrade**
+
+For an automatic upgrade, use the [JHipster upgrade sub-generator](/upgrading-an-application/) on an existing application:
+
+Upgrade your version of JHipster:
+
+```
+npm update -g generator-jhipster
+```
+
+And then run the upgrade sub-generator:
+
+```
+jhipster upgrade
+```
+
+You can also use the [migrate blueprint](https://github.com/jhipster/generator-jhipster-migrate) for more advanced upgrade features.
+
+```
+npm i -g generator-jhipster-migrate
+jhipster-migrate
+```
+
+**Manual upgrades**
+
+For a manual upgrade, first upgrade your version of JHipster with:
+
+```
+npm update -g generator-jhipster
+```
+
+If you have an existing project, it will still use the JHipster version with which it was generated.
+To upgrade your project, you must first delete its `node_modules` folder and then run:
+
+```
+jhipster
+```
+
+You can also update your project and all its entities by running:
+
+```
+jhipster --with-entities
+```
+
+You can also update your entities one-by-one by running again the entity sub-generator, for example if your entity is named _Foo_:
+
+```
+jhipster entity Foo --single-entity
+```
+
+## Help and bugs
+
+If you find any issue with this release, don't hesitate to:
+
+- Add a bug to our [bug tracker](https://github.com/jhipster/generator-jhipster/issues?state=open)
+- Post a question on [Stack Overflow](http://stackoverflow.com/tags/jhipster/info)
+- Create a new discussion on [GitHub](https://github.com/jhipster/generator-jhipster/discussions)
+
+If the issue you have is an urgent bug or security issue, please:
+
+- Contact [@jhipster](https://twitter.com/jhipster) on Twitter
