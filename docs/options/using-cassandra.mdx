@@ -9,18 +9,18 @@ Cassandra is one of the supported databases that can be selected when your appli
 
 This generator has one limitation:
 
-* It does not support OAuth2 authentication (we need to implement a Cassandra back-end to Spring Security's OAuth2 server)
+* It does not support pagination: the entities are generated without pagination
 
 When Cassandra is selected:
 
 * Spring Data for Apache Cassandra is used, with its reactive repositories when the application is reactive
 * The [entity sub-generator](/creating-an-entity/) will not ask you for entity relationships, as you can't have relationships with a NoSQL database (at least not in the way you have relationships with JPA)
-* The generated entities only support one partition key, which is the ID. Future versions will provide composite primary keys and clustering keys
+* The generated entities only support one partition key, which is the ID
 
 
 ## Database migrations
 
-[Liquibase](https://www.liquibase.org/) is the default migration tool for Cassandra, with the `liquibase-cassandra` extension, like for SQL databases (see [Database updates](/development/#database-updates)):
+[Liquibase](https://www.liquibase.org/) is the default migration tool for Cassandra, with the `liquibase-cassandra` extension:
 
 * When it doesn't exist, the keyspace is created by the application at startup (set `application.cassandra.create-keyspace` to `false` to disable it), and the tables are created by Liquibase
 * The changelogs are in `src/main/resources/config/liquibase/changelog/`: the initial schema is `00000000000000_initial_schema.xml`, and the [entity sub-generator](/creating-an-entity/) generates a changelog for each entity
@@ -43,33 +43,28 @@ Some information on the tool:
 
 The tool will apply the migration scripts from `src/main/resources/config/cql/` in the following order:
 
-1. `create-keyspace.cql` - create the keyspace and the `schema_version` table to store the migration metadata
-2. all `cql/changelog/\*.cql` files in alphabetical order
+1. `create-keyspace.cql` (`create-keyspace-prod.cql` in the Docker Compose files) - create the keyspace and the `schema_version` table to store the migration metadata
+2. all `cql/changelog/*.cql` files in alphabetical order
 
 ### Running the tool
 
-Depending if you are using Docker or not, you have several options to run the migration tool.
+Depending if you are using Docker or not, you have several options to run the migration scripts.
 
 #### With Docker:
 
-If you have started Cassandra with `npm run docker:db:up` (the generated `cassandra.yml` compose file) or the whole application with `npm run app:up` (`app.yml`), the tool has already been run and all cql scripts applied.
+If you have started the whole application with `npm run app:up` (`app.yml`), the tool has already been run and all cql scripts applied. `npm run docker:db:up` (the generated `cassandra.yml` compose file) also starts the tool, but returns before it has finished: wait for `Migration done` in `docker compose -f src/main/docker/cassandra.yml logs -f cassandra-migration`.
 
 After adding a CQL script in the changelog directory, you can relaunch the docker-service responsible to run the migration service again without stopping the cluster:  
 `docker compose -f src/main/docker/cassandra.yml up cassandra-migration`
 
 #### Manually:
 
-With some prerequisites, you can run the tool manually. It could be useful to familiarize you with the tool to later include it to your deployment pipeline.
+With some prerequisites, you can run a migration script manually.
 
 ##### Prerequisites:
 
-* Add the Cassandra contact point environment variable, typically locally: ``export CASSANDRA_CONTACT_POINT=`127.0.0.1` ``
+* Add the Cassandra contact point environment variable, typically locally: `export CASSANDRA_CONTACT_POINT=127.0.0.1`
 * Install a recent (>4) bash version and md5sum with your favorite package manager
-* Have CQLSH in your classpath
+* Have `cqlsh` in your `PATH`
 
-To run the tool use this command: `src/main/docker/cassandra/scripts/autoMigrate.sh src/main/resources/config/cql/changelog/`
-
-By default, the `src/main/resources/config/create-keyspace.cql` script is used to create the keyspace if necessary.
-You can override it with a second argument: `src/main/docker/cassandra/scripts/autoMigrate.sh src/main/resources/config/cql/changelog/ create-keyspace-prod.cql`
-
-If you only want to run a specific script against your cluster use: `src/main/docker/cassandra/scripts/execute-cql.sh src/main/resources/config/cql/changelog/<your script>.cql`
+To run a script against your cluster use: `src/main/docker/cassandra/scripts/execute-cql.sh src/main/resources/config/cql/changelog/<your script>.cql`
