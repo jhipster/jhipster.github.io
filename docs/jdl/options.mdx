@@ -17,9 +17,8 @@ entity C
 
 dto A, B with mapstruct
 
-paginate A with infinite-scroll
-paginate B with pagination
-paginate C with pager  // pager is only available in AngularJS
+pagination A with infinite-scroll
+pagination B with pagination
 
 service A with serviceClass
 service C with serviceImpl
@@ -103,7 +102,6 @@ use pagination for C
 ```
 
 Each `use` value is a value of a binary entity option, and the JDL applies it to that option: `mapstruct` sets `dto`, `serviceImpl` sets `service`, `infinite-scroll` sets `pagination`, and so on.
-A value that belongs to no option is reported by the importer.
 
 
 ## Examples
@@ -258,7 +256,7 @@ search A with elasticsearch
 Annotation-based:
 ```jdl
 @dto(mapstruct)
-@search(elastisearch)
+@search(elasticsearch)
 @service(serviceClass)
 entity A
 
@@ -299,7 +297,7 @@ service C with serviceImpl
 
 ## Microservice-related options
 
-As of JHipster v3, microservices can be created. You can specify some options to generate your entities in the JDL:
+You can specify some options to generate your entities in the JDL:
 the microservice's name and the search engine.
 
 Here is how you can specify your microservice's name (the JHipster app's name):
@@ -328,7 +326,8 @@ entity A
 
 The main use case for this is for blueprints: sometimes, you need have custom options for entities, or even fields.
 For regular options (`dto`, `pagination`, etc.), these options will be generated in the JSON like in the CLI.
-However, for custom options, they will be generated under and `options` key in the dumped JSON.
+However, for custom options, they will be generated under the `annotations` key of the entity in the dumped JSON;
+custom annotations on fields and relationships are generated under their `options` key.
 
 
 ## Available options
@@ -337,18 +336,20 @@ _Not what you're looking for? Check the [application options](/jdl/applications#
 
 ### Entity options
 
-Entity options are JHipster definitions, not part of the JDL itself. What they do is described in the entity
-documentation: [service](/creating-an-entity/#generating-a-separate-service-class-for-your-business-logic),
+Entity and field options customize most aspects of the generation of an entity. They are free keys and values: there
+is no list of supported options, and an option takes precedence over any value JHipster would calculate. To see what
+can be customized, look at the TypeScript types of the entity, its fields and its relationships in the JHipster source
+([`generators/base-application/entity.ts`](https://github.com/jhipster/generator-jhipster/blob/main/generators/base-application/entity.ts)).
+What the common entity options do is described in the entity documentation:
+[service](/creating-an-entity/#generating-a-separate-service-class-for-your-business-logic),
 [DTOs](/creating-an-entity/#data-transfer-objects-dtos), [filtering](/entities-filtering/) and
 [pagination](/creating-an-entity/#pagination).
-
-The importer reports an option or a value it does not know, for instance `Unknown option: foo`.
 
 
 ### Field options
 
-Field options are JHipster definitions as well. They are written as field annotations, for instance
-`@defaultValue(42)` before a field, and the generators read them from the field.
+Field options are written as field annotations, for instance `@defaultValue(42)` before a field, and the generators
+read them from the field.
 
 
 ## See also
