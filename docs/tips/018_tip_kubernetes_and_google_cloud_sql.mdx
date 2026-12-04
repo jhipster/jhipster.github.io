@@ -2,7 +2,7 @@
 title: Kubernetes and Google Cloud SQL
 slug: /tips/018_tip_kubernetes_and_google_cloud_sql.html
 last_update:
-  date: 2016-11-13T19:00:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 __Tip submitted by [@bourdux](https://github.com/bourdux)__
@@ -167,7 +167,7 @@ command let us use `gcloud docker -- push` in order to push to the project conta
 Build your image
 
 ```shell
-mvn package -Pprod jibDockerBuild
+npm run java:docker:prod
 ```
 
 Tag the image (replace with your jhipster application name). We use v1 as a tag to be able to easily deploy new versions
@@ -232,7 +232,7 @@ kubectl create secret generic cloudsql-oauth-credentials --from-file=credentials
 
 First of all you can delete the generated mysql deployment file since we are going with a Cloud SQL instance.
 
-Then we need to change a few things in `jhipstergooglecloudsql-deployment.yml`. First of all the Spring data source URL
+Then we need to change a few things in `jhipstergooglecloudsql-deployment.yml`. First of all the Spring data source and Liquibase URLs
 should be changed to localhost since we will be using a Cloud SQL proxy:
 
 ```
@@ -279,24 +279,29 @@ volumes:
 The full deployment file should now look like this:
 
 ```yaml
-apiVersion: extensions/v1beta1
+apiVersion: apps/v1
 kind: Deployment
 metadata:
   name: jhipstergooglecloudsql
 spec:
   replicas: 1
+  selector:
+    matchLabels:
+      app: jhipstergooglecloudsql
   template:
     metadata:
       labels:
         app: jhipstergooglecloudsql
     spec:
       containers:
-      - name: jhipstergooglecloudsql
+      - name: jhipstergooglecloudsql-app
         image: gcr.io/jhipster-kubernetes-cloud-sql/jhipstergooglecloudsql:v1
         env:
         - name: SPRING_PROFILES_ACTIVE
           value: prod
         - name: SPRING_DATASOURCE_URL
+          value: jdbc:mysql://localhost:3306/jhipstergooglecloudsql?useUnicode=true&characterEncoding=utf8&useSSL=false
+        - name: SPRING_LIQUIBASE_URL
           value: jdbc:mysql://localhost:3306/jhipstergooglecloudsql?useUnicode=true&characterEncoding=utf8&useSSL=false
         ports:
         - containerPort: 8080
@@ -323,7 +328,7 @@ spec:
 You can then deploy the cluster with `kubectl apply`
 
 ```shell
-kubectl apply -f jhipstergooglecloudsql
+kubectl apply -f jhipstergooglecloudsql-k8s
 
 deployment "jhipstergooglecloudsql" created
 service "jhipstergooglecloudsql" created
@@ -334,5 +339,5 @@ Then you can get the external IP through `kubectl get services` and test your ap
 ```shell
 kubectl get services jhipstergooglecloudsql
 NAME                     CLUSTER-IP     EXTERNAL-IP     PORT(S)    AGE
-jhipstergooglecloudsql   10.95.251.18   104.199.51.11   8080/TCP   1m
+jhipstergooglecloudsql   10.95.251.18   104.199.51.11   80:31234/TCP   1m
 ```
