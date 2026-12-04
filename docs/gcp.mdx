@@ -59,12 +59,12 @@ You can force the use of HTTPS by adding the following configuration to your `Se
 
 ```java
 // Spring MVC
-http.requiresChannel(channel -> channel
-    .requestMatchers(r -> r.getHeader("X-Forwarded-Proto") != null).requiresSecure());
+http.redirectToHttps(redirect -> redirect
+    .requestMatchers(r -> r.getHeader("X-Forwarded-Proto") != null));
 
 // WebFlux
 http.redirectToHttps(redirect -> redirect
     .httpsRedirectWhen(e -> e.getRequest().getHeaders().containsKey("X-Forwarded-Proto")));
 ```
 
-See Spring Security's [Servlet](https://docs.spring.io/spring-security/site/docs/5.5.x/reference/html5/#servlet-http-redirect) and [WebFlux](https://docs.spring.io/spring-security/site/docs/5.5.x/reference/html5/#webflux-http-redirect) documentation for more information.
+See Spring Security's [Servlet](https://docs.spring.io/spring-security/reference/servlet/exploits/http.html#servlet-http-redirect) and [WebFlux](https://docs.spring.io/spring-security/reference/reactive/exploits/http.html#webflux-http-redirect) documentation for more information.
