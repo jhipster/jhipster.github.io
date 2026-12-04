@@ -20,7 +20,7 @@ implementation "org.springframework.security:spring-security-ldap"
 * The following query strings should ideally be [encapsulated in environment variables](https://github.com/eugenp/tutorials/blob/master/spring-ldap/src/main/java/com/baeldung/ldap/javaconfig/AppConfig.java), or at the very least properties/yml files 
 
 ```java
-@Inject
+@Autowired
 public void configureGlobal(AuthenticationManagerBuilder auth) throws Exception {
     auth.ldapAuthentication()
         .userSearchBase("o=myO,ou=myOu") //don't add the base
@@ -41,8 +41,6 @@ public LdapContextSource getContextSource() {
     return contextSource;
 }
 ```
-
-* No change is needed in SecurityUtils.java: `LdapUserDetails` is a `UserDetails`, which `getCurrentUserLogin()` already handles
 
 * Add a new CustomAuthenticationManager class which implements the AuthenticationManager interface and override the authentication method in order to force the authentication process to authenticate the user through LDAP.
 
