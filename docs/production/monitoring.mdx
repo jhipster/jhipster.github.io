@@ -2,7 +2,7 @@
 title: Monitoring your JHipster Applications
 slug: /monitoring/
 last_update:
-  date: 2023-07-12T00:00:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 JHipster provides several options to monitor your applications at runtime.
@@ -42,7 +42,7 @@ You can change the log level of a Java package by clicking on a button, which is
 
 JHipster tracks JWT-related security metrics in projects that uses JWT authentication type.
 
-In particular, JHipster tracks token validation errors count (i.e. invalid tokens count) as a custom meter named `security.authentication.invalid-tokens`, and the causes of such validation errors with the following meter tags:
+In particular, JHipster tracks token validation errors count (i.e. invalid tokens count) as a custom meter named `security.authentication.invalid-tokens`, and the causes of such validation errors with the following values of the `cause` tag:
 - `invalid-signature`: the JWT signature verification has failed;
 - `expired`: the JWT has expired;
 - `unsupported`: the JWT format does not match the format expected by the application;
@@ -68,7 +68,7 @@ The ELK stack is often used for log aggregation and search, it consists of the f
 
 :::warning
 
-JHipster supports forwarding logs to Logstash, however as of JHipster version 7, we do not provide any ELK stack docker deployment and ready to use dashboards. This used to be part of the [JHipster Console](https://github.com/jhipster/jhipster-console) subproject that is no longer maintained. We advise existing users to migrate to another ELK solution.
+JHipster supports forwarding logs to Logstash, but does not provide an ELK stack Docker deployment or ready-to-use dashboards: use the ELK solution of your choice.
 
 :::
 
@@ -83,7 +83,7 @@ jhipster:
             enabled: true
             host: localhost
             port: 5000
-            queueSize: 512
+            ring-buffer-size: 512
 ```
 
 To collect those logs, on the Logstash side, a simple `logstash.conf` file can be provided :
@@ -112,15 +112,16 @@ For more information on how to setup the ELK stack, please refer to the [officia
 
 JHipster exposes application metrics in the [Prometheus](https://prometheus.io/) format by default.
 It is exposed under `management/prometheus`.
-Forwarding metrics to alternative systems is also supported via [spring boot actuator](https://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-features.html#production-ready-metrics).
+Forwarding metrics to alternative systems is also supported via [spring boot actuator](https://docs.spring.io/spring-boot/reference/actuator/metrics.html).
 
-If you would like to disable exposing the metrics endpoint you can disable it in `src/main/resources/application.yml`.
+If you would like to disable exposing the metrics endpoint you can disable it in `src/main/resources/config/application.yml`.
 
 ```yaml
 management:
     prometheus:
-        export:
-            enabled: false
+        metrics:
+            export:
+                enabled: false
 ```
 
 The prometheus endpoint is unprotected by default. If you want to protect it via spring security you can do so by adding basic auth to the prometheus endpoint
@@ -131,21 +132,17 @@ Create a new configuration file (e.g. `BasicAuthConfiguration.java`).
 ```java
 @Configuration
 @Order(1)
-@ConditionalOnProperty(prefix = "management", name = "metrics.export.prometheus.enabled")
+@ConditionalOnProperty(prefix = "management", name = "prometheus.metrics.export.enabled")
 public class BasicAuthConfiguration {
 
     @Bean
-    public SecurityFilterChain filterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain prometheusFilterChain(HttpSecurity http) throws Exception {
         http
-            .antMatcher("/management/prometheus/**")
-            .authorizeRequests()
-            .anyRequest().hasAuthority(AuthoritiesConstants.ADMIN)
-            .and()
-            .httpBasic().realmName("jhipster")
-            .and()
-            .sessionManagement()
-            .sessionCreationPolicy(SessionCreationPolicy.STATELESS)
-            .and().csrf().disable();
+            .securityMatcher("/management/prometheus/**")
+            .authorizeHttpRequests(authz -> authz.anyRequest().hasAuthority(AuthoritiesConstants.ADMIN))
+            .httpBasic(httpBasic -> httpBasic.realmName("jhipster"))
+            .sessionManagement(session -> session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+            .csrf(csrf -> csrf.disable());
         return http.build();
     }
 }
@@ -159,22 +156,22 @@ basic_auth:
     password: "admin"
 ```
 
-You can start a preconfigured Grafana and Prometheus instance on our local machine via `docker-compose -f src/main/docker/monitoring.yml up -d` to have a look at the
+You can start a preconfigured Grafana and Prometheus instance on our local machine via `docker compose -f src/main/docker/monitoring.yml up -d` to have a look at the
 provisioned [jvm/micrometer dashboard](https://grafana.com/grafana/dashboards/4701).
 
 ![Grafana Micrometer Dashboard](/images/monitoring_grafana_micrometer.png)
 
 :::note
 
-Unlike in previous JHipster versions, JHipster 5.8 metrics reporting only support JMX and Prometheus out of the box. Please have a look to the Metrics official documentation for instructions on how to setup other reporters like [Graphite](https://docs.spring.io/spring-boot/docs/current/reference/html/production-ready-features.html#production-ready-metrics-export-graphite).
+Metrics reporting supports Prometheus out of the box. Please have a look to the Metrics official documentation for instructions on how to setup other reporters like [Graphite](https://docs.spring.io/spring-boot/reference/actuator/metrics.html#actuator.metrics.export.graphite).
 
 :::
 
 
 ## Zipkin
 
-JHipster applications can integrate with [Zipkin](http://zipkin.io/) through [Spring Boot Actuator Tracing](https://github.com/spring-projects/spring-boot/blob/main/spring-boot-project/spring-boot-docs/src/docs/asciidoc/actuator/tracing.adoc) to provide distributed tracing for your microservice architecture. To enable Zipkin tracing, package your application with the `zipkin` maven/gradle profile. This will trigger span reporting to the Zipkin server and also add correlation IDs (TraceId, SpanId and ParentId) to request headers and logs.
+JHipster applications can integrate with [Zipkin](http://zipkin.io/) through [Spring Boot Actuator Tracing](https://docs.spring.io/spring-boot/reference/actuator/tracing.html) to provide distributed tracing for your microservice architecture. To enable Zipkin tracing, package your application with the `zipkin` maven/gradle profile. This will trigger span reporting to the Zipkin server and also add correlation IDs (TraceId, SpanId and ParentId) to request headers and logs.
 
 Zipkin also provide a service dependency graph feature that lets you visualize the dependencies between microservices over time.
 
-For more information on how to setup your application to report traces to Zipkin, refer to [Spring Boot Production-ready Features](https://docs.spring.io/spring-boot/docs/current/reference/html/actuator.html#actuator.micrometer-tracing).
+For more information on how to setup your application to report traces to Zipkin, refer to [Spring Boot Production-ready Features](https://docs.spring.io/spring-boot/reference/actuator/tracing.html).
