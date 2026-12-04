@@ -25,7 +25,7 @@ JHipster supports the following cache implementations:
 
 They are all detailed below.
 
-Reactive applications don't support a cache: no cache provider is proposed when your application is reactive, and the generator fails if one is configured. As gateways are reactive by default, they are generated without a cache.
+Reactive applications don't support a cache: no cache provider is proposed when your application is reactive, and the generator fails if one is configured. Gateways are generated without a cache by default.
 
 
 ## Common configuration
@@ -64,26 +64,25 @@ Jhipster generates a default configuration for Caffeine which is identical to Eh
 [Hazelcast](https://hazelcast.com/) can work as a local cache (like Ehcache), but can also work as a distributed cache. As a result:
 
 - It is the default option for (non-reactive) microservices, as we expect microservices to scale
-- When used within a monolith, Hazelcast needs to have the [JHipster Registry](/jhipster-registry/) configured manually in order to scale
+- When used within a monolith, Hazelcast needs to have a service discovery ([Consul](/consul/) or the [JHipster Registry](/jhipster-registry/)) configured manually in order to scale
 
-For scaling applications, Hazelcast will use the configured service discovery in order to find new nodes, and scale horizontally. With microservices and gateways, this will work both with the JHipster Registry and Consul, and for monoliths this will only work when you manually configure the JHipster Registry.
+For scaling applications, Hazelcast will use the configured service discovery in order to find new nodes, and scale horizontally. With microservices and gateways, this will work both with the JHipster Registry and Consul, and for monoliths this will only work when you manually configure one of them.
 
 When a new node is added, it will register itself to the service discovery (for instance, it will be available in the JHipster Registry), and look for other nodes of the same type. If it finds one or several nodes of the same type, it will create a clustered cache with them: you should see in the logs of each node a message, like in the following example:
 
 ```
-[172.18.0.10]:5701 [dev] [3.7]
-Members [4] {
+[172.18.0.10]:5701 [dev] [5.7.0]
+Members {size:4, ver:4} [
 Member [172.18.0.10]:5701 - 3cbddfcd-0229-4cd5-be55-4611927a9071 this
 Member [172.18.0.5]:5701 - 204d457d-f6fe-43f2-8e8d-497e96b3f08e
 Member [172.18.0.14]:5701 - 7804d535-86fb-46be-b2a5-d7801dc6a4df
 Member [172.18.0.11]:5701 - 6114ae28-56cd-4840-a575-4d73a6003744
-}
+]
 ```
 
 To work better with Hazelcast, JHipster includes support for the Hazelcast Management Center:
 
 - Please note that you can only monitor 2 nodes for free, as this is a proprietary product. But that's already enough for testing your application.
-- It is configured using JHipster [common application properties](/common-application-properties/), using the key `jhipster.cache.hazelcast.management-center`, in your `application-dev.yml` and `application-prod.yml` files. Please note that it is turned off by default.
 - JHipster generates a Docker Compose configuration to run the Hazelcast Management Center. Please read our [Docker Compose documentation](/docker-compose/), and run it using `docker compose -f src/main/docker/hazelcast-management-center.yml up -d`.
 
 
@@ -92,9 +91,8 @@ To work better with Hazelcast, JHipster includes support for the Hazelcast Manag
 [Infinispan](https://infinispan.org/) is a highly performant caching solution that can work as an in-memory local cache as well as clustered cache. It offers support for multiple cache modes:
   - [Local](https://infinispan.org/docs/9.4.x/user_guide/user_guide.html#local_mode)
   - [Invalidation](https://infinispan.org/docs/9.4.x/user_guide/user_guide.html#invalidation_mode)
-  - [Distributed](https://infinispan.org/docs/9.4.x/user_guide/user_guide.html#replicated_mode)
-  - [Replicated](https://infinispan.org/docs/9.4.x/user_guide/user_guide.html#distribution_mode)
-  - [Scattered](https://infinispan.org/docs/9.4.x/user_guide/user_guide.html#scattered_mode)
+  - [Distributed](https://infinispan.org/docs/9.4.x/user_guide/user_guide.html#distribution_mode)
+  - [Replicated](https://infinispan.org/docs/9.4.x/user_guide/user_guide.html#replicated_mode)
 
 With JHipster, Infinispan can be used:
 
@@ -111,9 +109,7 @@ Following is the pre-configured default configuration:
 
 Eviction, time-to-live and max-entries for each of the individual operation mode in the cache and the replica count for the distributed mode can be fine-tuned using the JHipster [common application properties](/common-application-properties/). Fine tune the properties in `jhipster.cache.infinispan` for application-specific caching and `spring.jpa.properties` for Hibernate's 2nd level cache.
 
-If the JHipster Registry is enabled, then the node list will be populated from the registry. If the JHipster Registry is not enabled, node discovery will be based on the default transport settings defined in the `config-file` packaged within the Infinispan Jar. Infinispan supports discovery natively for most of the platforms like Kubernets/OpenShift, AWS, Azure and Google.
-
-Though Infinispan 9.0.0.Final GA and later releases added support to run Infinispan embedded caching applications on Kubernetes and OpenShift by making use of native KUBE_PING discovery, Hibernate dependency is not yet updated to 9.x releases and hence native discovery is not supported on Kubernetes and OpenShift. However you can run the applications by making use of JHipster Registry for instances discovery.
+If a service discovery (Consul or the JHipster Registry) is enabled, then the node list will be populated from the service discovery. If it is not enabled, node discovery will be based on the default transport settings defined in the `config-file` packaged within the Infinispan Jar. Infinispan supports discovery natively for most of the platforms like Kubernetes/OpenShift, AWS, Azure and Google.
 
 
 ## Caching with Memcached
