@@ -24,7 +24,7 @@ Compared to Eureka it has a number of advantages:
 
 To get started with developing applications that rely on a Consul registry, you can start a Consul instance in a docker container:
 
-- run `npm run docker:consul:up` to start a Consul server in `dev` mode. Consul will then be available on port `8500` of your Docker host, so if it runs on your machine it should be at [http://127.0.0.1:8500/](http://127.0.0.1:8500/).
+- run `npm run docker:consul:up` to start a Consul server in `dev` mode. Consul will then be available at [http://127.0.0.1:8500/](http://127.0.0.1:8500/).
 
 You can also use the [Docker Compose subgenerator](/docker-compose/#generating-a-custom-docker-compose-configuration-for-multiple-applications) to generate a docker configuration for several consul-enabled applications.
 
@@ -33,9 +33,9 @@ You can also use the [Docker Compose subgenerator](/docker-compose/#generating-a
 
 If you have chosen the Consul option when generating your JHipster microservice or gateway app, they will be automatically configured to retrieve their configuration from Consul's **Key/Value store**.
 
-The Key/Value (K/V) store can be modified using either its UI available at [http://localhost:8500/v1/kv/](http://localhost:8500/v1/kv/) or its [REST API](https://www.consul.io/intro/getting-started/kv.html). However changes made this way are temporary and will be lost on Consul server/cluster shutdown.
+The Key/Value (K/V) store can be modified using either its UI available at [http://localhost:8500/ui/](http://localhost:8500/ui/) or its [REST API](https://www.consul.io/intro/getting-started/kv.html). However changes made this way are temporary and will be lost on Consul server/cluster shutdown.
 So, in order to help you interact with the Key/Value store and manage your configuration as YAML files, the JHipster Team has developed a small tool: the [consul-config-loader](https://github.com/jhipster/consul-config-loader). 
-The **consul-config-loader** is automatically configured when starting Consul from the `consul.yml` docker-compose file but it can also be run as a standalone tool.
+The **consul-config-loader** is automatically configured when starting Consul from the `src/main/docker/consul.yml` Docker Compose file but it can also be run as a standalone tool.
 It can be run in two modes:
 
 - a **dev** mode, where YAML files from the `central-server-config` directory are automatically loaded into Consul. Moreover any change to this directory will be immediately synchronized with Consul.
