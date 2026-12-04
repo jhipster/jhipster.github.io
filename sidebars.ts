@@ -430,7 +430,6 @@ const sidebars: SidebarsConfig = {
           href: 'https://start.jhipster.tech/jdl-studio/',
         },
         { type: 'doc', label: 'JHipster IDE', id: 'tools/jhipster-ide' },
-        { type: 'doc', label: 'JHipster-UML', id: 'tools/jhipster-uml' },
       ],
     },
     {
@@ -533,11 +532,6 @@ const sidebars: SidebarsConfig = {
           type: 'doc',
           label: 'LDAP Authentication',
           id: 'tips/tip_ldap_authentication',
-        },
-        {
-          type: 'doc',
-          label: 'REPL with the remote shell (deprecated)',
-          id: 'tips/tip_repl_with_the_remote_shell',
         },
         {
           type: 'doc',

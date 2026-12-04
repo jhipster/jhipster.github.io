@@ -13,15 +13,15 @@ function sponsorFilter(sponsors: OpenCollectiveSponsor[], amount: number) {
 async function getOpenCollective(key: OpenCollectiveKeys, amount: number) {
   const params = {
     gold: {
-      uri: '/generator-jhipster/tiers/gold-sponsor/all.json',
+      uri: 'generator-jhipster/tiers/gold-sponsor/all.json',
       jsonpCallbackFunction: 'ocGoldJsonpCallback',
     },
     silver: {
-      uri: '/generator-jhipster/tiers/silver-sponsor/all.json',
+      uri: 'generator-jhipster/tiers/silver-sponsor/all.json',
       jsonpCallbackFunction: 'ocSilverJsonpCallback',
     },
     bronze: {
-      uri: '/generator-jhipster/tiers/bronze-sponsor/all.json?v=2',
+      uri: 'generator-jhipster/tiers/bronze-sponsor/all.json?v=2',
       jsonpCallbackFunction: 'ocBronzeJsonpCallback',
     },
   };
