@@ -11,7 +11,7 @@ This option has some limitations:
 
 * It only works with SQL databases, MongoDB and Neo4j. Couchbase applications can use Couchbase FTS as search engine instead.
 * There is no automatic replication mechanism between your database and Elasticsearch, so you might have out-of-sync data. As a result, you will probably need to write some specific code to synchronize your data, for example using the Spring `@Scheduled` annotation, to run every evening.
-  * This also means if your database is changed outside of your application, your search indexes will be out-of-sync. The [Elasticsearch Reindexer](https://www.jhipster.tech/modules/marketplace/#/details/generator-jhipster-elasticsearch-reindexer) JHipster module can help in these situations.
+  * This also means if your database is changed outside of your application, your search indexes will be out-of-sync.
 
 When the Elasticsearch option is selected:
 
@@ -44,32 +44,17 @@ In production, JHipster expects an external Elasticsearch instance. By default, 
 
 ## Using on Heroku
 
-On Heroku, the [Bonsai Elasticsearch](https://elements.heroku.com/addons/bonsai) is configured as an add-on. JHipster is automatically configured to talk to it. 
+When you deploy to Heroku, the [Heroku sub-generator](/heroku/) asks which Elasticsearch the application uses: your own Elasticsearch, configured after the deployment, or Elastic's paid Heroku add-on (`foundelasticsearch`), which it provisions and configures.
 
-Unfortunately, as of JHipster 7.9.3, Elasticsearch [doesn't work out of the box with Heroku](https://github.com/jhipster/generator-jhipster/issues/20315). To solve this, you can create a Docker image with Elasticsearch and deploy it to somewhere that can run it, or you can use Elastic Cloud. We don't automatically configure the [Elasticsearch Add-on](https://elements.heroku.com/addons/foundelasticsearch) because its cheapest plan is 67 USD/month and that seems a little expensive.
+With your own Elasticsearch, point the application to it before it starts:
+
+```shell
+heroku config:set SPRING_ELASTICSEARCH_URIS=https://<host> SPRING_ELASTICSEARCH_USERNAME=<username> SPRING_ELASTICSEARCH_PASSWORD=<password>
+```
 
 
 ## Using Elastic Cloud
 
-You can [start a free trial](https://cloud.elastic.co/registration) on Elastic Cloud. After logging in, create a deployment. Use the default settings, select **7.17.7** as the version, and press **Create deployment**.
+You can [start a free trial](https://cloud.elastic.co/registration) on Elastic Cloud. After logging in, create a deployment with the default settings.
 
-**WARNING**: Using the latest version will result in an "Unable to parse response body" error.
-
-Download your credentials from the next screen and click **Continue**. Then, select **Manage this deployment** from the menu and copy the Elasticsearch endpoint. 
-
-Set the credentials and endpoint URL as a new `ELASTIC_URL` environment variable on Heroku.
-
-```shell
-heroku config:set ELASTIC_URL=https://elastic:<password>@<endpoint-url>
-```
-
-Then, modify `heroku.gradle` to remove the workaround for Bonsai (that no longer works) and update `application-heroku.yml` to use `ELASTIC_URL`:
-
-```yaml
-spring:
-  ...
-  elasticsearch:
-    uris: ${ELASTIC_URL}
-```
-
-Redeploy your application to Heroku and everything should work as expected.
+Download your credentials from the next screen and click **Continue**. Then, select **Manage this deployment** from the menu and copy the Elasticsearch endpoint. Use them as your own Elasticsearch on Heroku, as shown above.
