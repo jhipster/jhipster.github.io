@@ -17,39 +17,15 @@ Some of these changes affect the applications you generate in ways existing proj
 
 JHipster 10 changes how the clients handle sign-in, forms, and user management, so expect to update code you've customized in those areas. On the server, it moves to Spring Boot 4.2 and returns generic error responses.
 
-### Angular
-
-- The [account and login forms](https://github.com/jhipster/generator-jhipster/pull/36235) and the [entity update forms](https://github.com/jhipster/generator-jhipster/pull/36248) use signal forms
-- Invalid forms [mark their fields on submit](https://github.com/jhipster/generator-jhipster/pull/36232) instead of disabling the save button
-
-### React
-
-- [Sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36088) instead of a modal
-- [User management and authorities are generated as entities](https://github.com/jhipster/generator-jhipster/pull/36021)
-
-### Vue
-
-- [Components are written with `script setup`](https://github.com/jhipster/generator-jhipster/pull/35968)
-- [Sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36089) instead of a modal, and the registration page [moved to `/account/register`](https://github.com/jhipster/generator-jhipster/pull/36214)
-
-### All clients
-
+- Angular: the [account, login](https://github.com/jhipster/generator-jhipster/pull/36235) and [entity update forms](https://github.com/jhipster/generator-jhipster/pull/36248) use signal forms, and invalid forms [mark their fields on submit](https://github.com/jhipster/generator-jhipster/pull/36232) instead of disabling the save button
+- React: [sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36088) instead of a modal, and [user management and authorities are generated as entities](https://github.com/jhipster/generator-jhipster/pull/36021)
+- Vue: [components use `script setup`](https://github.com/jhipster/generator-jhipster/pull/35968), [sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36089) instead of a modal, and the registration page [moved to `/account/register`](https://github.com/jhipster/generator-jhipster/pull/36214)
 - Angular and Vue [moved user management and authorities to `/admin`](https://github.com/jhipster/generator-jhipster/pull/36225)
-- A blob of a file now gets [a content type field next to it](https://github.com/jhipster/generator-jhipster/pull/36262)
-
-### Spring Boot
-
-- [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36404), with [Tomcat 11.0.29](https://github.com/jhipster/generator-jhipster/pull/36108)
-- [Generic error responses](https://github.com/jhipster/generator-jhipster/pull/36045), and passwords limited to what BCrypt accepts
-
-### Other improvements
-
+- [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36404), [generic error responses](https://github.com/jhipster/generator-jhipster/pull/36045), and passwords limited to what BCrypt accepts
 - [pnpm support](https://github.com/jhipster/generator-jhipster/pull/35861) in applications and workspaces
 - [`skipUserRegistration`](https://github.com/jhipster/generator-jhipster/pull/36083) generates an application where users can't register their own accounts
 - [Couchbase support is on par with the other databases](https://github.com/jhipster/generator-jhipster/pull/35444)
-- Blueprints can [compose generators from other packages](https://github.com/jhipster/generator-jhipster/pull/36312), the JDL [accepts scoped blueprints](https://github.com/jhipster/generator-jhipster/pull/35723), and JHipster's templates are [rendered without the generator as context](https://github.com/jhipster/generator-jhipster/pull/35631)
-- Many JDL and Liquibase fixes
-- Node.js 24.23.0
+- Blueprints can [compose generators from other packages](https://github.com/jhipster/generator-jhipster/pull/36312), and the JDL [accepts scoped blueprints](https://github.com/jhipster/generator-jhipster/pull/35723)
 
 ## Closed tickets and merged pull requests
 
@@ -68,7 +44,6 @@ npm install -g generator-jhipster@10.0.0-beta.0
 It is also available using the JHipster Docker image, as it is automatically built from our source code.
 
 - [Docker Hub](https://hub.docker.com/r/jhipster/jhipster)
-- [JHipster Online](https://start.jhipster.tech)
 
 ## How to upgrade
 
