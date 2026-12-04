@@ -22,21 +22,19 @@ Add file `src/main/webapp/app/tsconfig.json` with the following content:
 }
 ```
 
-Unit tests (`*.spec.ts`, `*.spec.tsx`) are generated next to the sources in `src/main/webapp/app`, so they are covered by the same file.
-
 After that Visual Studio Code resolves path `app` if opening only folder `src/main/webapp/app`.
 
 
 ## Possible solution 2
 
-This solution was written for the `app/*` alias, which React applications still use. Angular applications map `*` and a set of `app/...` barrels in `tsconfig.json` instead, and Vue applications use the `@/*` alias, so the script and the last step must be adapted for them.
+This solution replaces the `app/*` alias of React applications. Angular applications map `*` and a set of `app/...` barrels in `tsconfig.json` instead, and Vue applications use the `@/*` alias, so the script and the last step must be adapted for them.
 
 * add node script `remove-import-alias.js` to app root folder which replaces import aliases with relative paths:
 
 ```js
-const fs = require('fs');
+import fs from 'fs';
 
-removeImportAlias = function(dir, level, additionalPath) {
+const removeImportAlias = function(dir, level, additionalPath) {
   fs.readdirSync(dir).forEach(function(file) {
     if (fs.statSync(dir + file).isDirectory()) {
       removeImportAlias(dir + file + '/', level + 1, additionalPath);
