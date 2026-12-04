@@ -58,10 +58,6 @@ export default class extends ClientGenerator {
 ## Local Blueprints
 
 A local blueprint is implemented inside your project's `.blueprint` directory. It's detected and used by default.
-Each sub-generator of a local blueprint lives in `.blueprint/<sub-generator>/index.mjs`, for example `.blueprint/app/index.mjs`.
-
-A local blueprint is code of your project: it is executed by the `jhipster` commands run in the project directory, without being declared anywhere.
-Pass `--disable-blueprints` to run a command without the local blueprint and the declared blueprints.
 
 Kickstart using [Generating the blueprint](#generating-the-blueprint) or run:
 
@@ -107,8 +103,8 @@ get [Generator.INITIALIZING]() {
 get [Generator.INITIALIZING]() {
   return this.asInitializingTaskGroup({
     ...super.initializing,
-    displayLogo() {
-      // override the displayLogo method from the initializing priority of JHipster
+    checkForNewJHVersion() {
+      // override the checkForNewJHVersion task from the initializing priority of the JHipster app generator
     },
     myCustomInitPriorityStep() {
       // Do all your stuff here
@@ -123,7 +119,7 @@ This is useful to customize properties that will be used during the priority to 
 
 ```js
 // Run the blueprint steps before and/or after any parent steps
-get initializing() {
+get [Generator.INITIALIZING]() {
   return this.asInitializingTaskGroup({
     myCustomPreInitStep() {
       // Stuff to do BEFORE the JHipster steps
