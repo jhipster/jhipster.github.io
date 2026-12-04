@@ -9,7 +9,7 @@ last_update:
 
 JHipster uses many technologies, and the project is very careful at selecting them. But maybe the project missed one vulnerability in those many dependencies, or maybe you added or updated one dependency that triggered a new vulnerability.
 
-According to [OWASP Top 10 Most Critical Web Application Security Risks](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project), using Components (ie. dependencies) with known vulnerabilities is ranked 9th, and there are many known stories of security breaches provided by (malicious or not) third-party dependencies.
+According to [OWASP Top 10 Most Critical Web Application Security Risks](https://owasp.org/Top10/2025/), software supply chain failures, which include using components (ie. dependencies) with known vulnerabilities, are ranked 3rd, and there are many known stories of security breaches provided by (malicious or not) third-party dependencies.
 
 
 ## Why the dependency check is not provided by default by JHipster
@@ -66,7 +66,7 @@ Add the owasp dependency-check plugin:
   ...
 </build>
 ```
-Running `./mvnw verify` will generate a dependency check report under the `target` directory.
+Running `npm run backend:unit:test` will generate a dependency check report under the `target` directory.
 
 #### Using Gradle
 
@@ -86,10 +86,10 @@ if(project.hasProperty('strict-security')) {
 }
 ```
 
-Running `./gradlew dependencyCheckAnalyze` generates a dependency check report inside the `build/report` directory.
+Running `./gradlew dependencyCheckAnalyze` generates a dependency check report inside the `build/reports` directory.
 
 Updating continuous integration builds with a dependency check is done by running `./gradlew check -Pstrict-security`
 
 ### Checking on the client side
 
-Since version 6, NPM includes a security audit by default for each dependency installation. Check the [About security audits](https://docs.npmjs.com/getting-started/running-a-security-audit) page for more information.
+npm includes a security audit by default for each dependency installation. Check the [About security audits](https://docs.npmjs.com/getting-started/running-a-security-audit) page for more information.
