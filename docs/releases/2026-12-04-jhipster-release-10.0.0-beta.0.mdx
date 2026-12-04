@@ -15,13 +15,13 @@ Some of these changes affect the applications you generate in ways existing proj
 
 ## What's new?
 
-JHipster 10 changes how the clients handle sign-in, forms, and user management, so expect to update code you've customized in those areas. On the server, it moves to Spring Boot 4.2 and returns generic error responses.
+JHipster 10 changes how the clients handle sign-in, forms, and user management, so expect to update code you've customized in those areas. On the server, it runs on Spring Boot 4.2 and returns generic error responses, like [9.5.0](/2026/12/04/jhipster-release-9.5.0.html).
 
 - Angular: the [account, login](https://github.com/jhipster/generator-jhipster/pull/36235) and [entity update forms](https://github.com/jhipster/generator-jhipster/pull/36248) use signal forms, and invalid forms [mark their fields on submit](https://github.com/jhipster/generator-jhipster/pull/36232) instead of disabling the save button
 - React: [sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36088) instead of a modal, and [user management and authorities are generated as entities](https://github.com/jhipster/generator-jhipster/pull/36021)
 - Vue: [components use `script setup`](https://github.com/jhipster/generator-jhipster/pull/35968), [sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36089) instead of a modal, and the registration page [moved to `/account/register`](https://github.com/jhipster/generator-jhipster/pull/36214)
 - Angular and Vue [moved user management and authorities to `/admin`](https://github.com/jhipster/generator-jhipster/pull/36225)
-- [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36404), [generic error responses](https://github.com/jhipster/generator-jhipster/pull/36045), and passwords limited to what BCrypt accepts
+- [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36404), [generic error responses](https://github.com/jhipster/generator-jhipster/pull/36045), and passwords limited to what BCrypt accepts, also in 9.5.0
 - [pnpm support](https://github.com/jhipster/generator-jhipster/pull/35861) in applications and workspaces
 - [`skipUserRegistration`](https://github.com/jhipster/generator-jhipster/pull/36083) generates an application where users can't register their own accounts
 - [Couchbase support is on par with the other databases](https://github.com/jhipster/generator-jhipster/pull/35444)
