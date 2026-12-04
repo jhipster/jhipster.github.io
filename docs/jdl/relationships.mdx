@@ -81,7 +81,7 @@ relationship (OneToMany | ManyToOne | OneToOne | ManyToMany) {
 ```
 
 - `(OneToMany | ManyToOne| OneToOne | ManyToMany)` is the type of your relationship,
-- `<option>` is a relationship option, like `OnDelete`. The options and the values JHipster reads are JHipster definitions: see the [liquibase generator](https://github.com/jhipster/generator-jhipster/blob/main/generators/liquibase/README.md#onupdateondelete) for `OnDelete` and `OnUpdate`. Make sure to put this on the correct side of the relationship. First character case is not sensitive (jdl export will generate upper).
+- `<option>` is a relationship option, like `OnDelete`. The options and the values JHipster reads are JHipster definitions: see the [liquibase generator](https://github.com/jhipster/generator-jhipster/blob/main/generators/liquibase/README.md#onupdateondelete) for `OnDelete` and `OnUpdate`. Make sure to put this on the correct side of the relationship: the [JDL reference](https://github.com/jhipster/generator-jhipster/blob/main/JDL.md#relationship-annotations) of generator-jhipster describes the expected JDL behavior. First character case is not sensitive (jdl export will generate upper).
 - `<option value>` is the optional value of the option
 - `<from entity>` is the name of the entity owner of the relationship: the source,
 - `<to entity>` is the name of the entity where the relationship goes to: the destination,
@@ -159,7 +159,7 @@ private List<ChildEntity> children;
 No Cascading Delete: If not enabled, deleting a parent with children will result in a foreign key constraint violation. You must manually remove or disassociate the children before deleting the parent.
 Use cascading delete with caution as it can lead to unintended data loss.
 
-Alternative for Preventing Delete Error: Use the @OnDelete annotation in JDL which will configure the database schema for cascading delete or add cascade = CascadeType.REMOVE to the generated Java code (if applicable).
+Alternative for Preventing Delete Error: Use the @OnDelete annotation in JDL which will configure the foreign key constraint of the database schema for cascading delete. It does not add cascade = CascadeType.REMOVE to the generated Java code.
 
 ### With required sides
 
@@ -176,7 +176,7 @@ relationship ManyToMany {
   A{b} to B{a required}
 }
 
-or
+// or
 
 relationship ManyToMany {
   A{b(name) required} to B{a required}
