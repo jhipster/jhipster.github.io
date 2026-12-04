@@ -13,14 +13,14 @@ This is the last planned release of JHipster 9: Spring Boot 4.2, about 30 fixes,
 
 Most of this release fixes problems that show up after you generate an app: in deployments, database migrations, and microfrontends. Spring Boot 4.2 also moves your apps past three Spring security advisories from November.
 
-* [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36579)
-* [Updated dependencies](https://github.com/jhipster/generator-jhipster/pull/36689), including Node.js 24.23.0 and Tomcat 11.0.29
-* `npm run try-it` builds and runs your production jar locally
-* Kubernetes fixes for Consul, MongoDB replica sets, PostgreSQL 18 and reactive PostgreSQL
-* Heroku deployments work again: prod secrets are set, jars deploy with Maven and Gradle, and Elasticsearch uses Elastic's add-on
-* Gradle's Liquibase tasks work again, and `liquibaseDiffChangelog` no longer drops your tables
-* [Security fixes](https://github.com/jhipster/generator-jhipster/pull/36718): generated apps start the JVM with `-XX:-UseBASE64Intrinsics`, which protects against CVE-2026-114938 on JDKs older than 17.0.21.1, 21.0.13.1 and 25.0.5.1, error responses are generic, and passwords are limited to what BCrypt accepts
-* Fixes for Elasticsearch startup and indexing, React and Angular microfrontends, [the post-login redirect with OAuth2 and WebSockets](https://github.com/jhipster/generator-jhipster/pull/36558), TextBlob fields on PostgreSQL, the Angular service worker, [Cypress on Chrome 158](https://github.com/jhipster/generator-jhipster/pull/36573), service discovery in Docker Compose and Kubernetes deployments, and SQL Server integration tests
+- [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36579)
+- [Updated dependencies](https://github.com/jhipster/generator-jhipster/pull/36689), including Node.js 24.23.0 and Tomcat 11.0.29
+- `npm run try-it` builds and runs your production jar locally
+- Kubernetes fixes for Consul, MongoDB replica sets, PostgreSQL 18 and reactive PostgreSQL
+- Heroku deployments work again: prod secrets are set, jars deploy with Maven and Gradle, and Elasticsearch uses Elastic's add-on
+- Gradle's Liquibase tasks work again, and `liquibaseDiffChangelog` no longer drops your tables
+- [Security fixes](https://github.com/jhipster/generator-jhipster/pull/36718): generated apps start the JVM with `-XX:-UseBASE64Intrinsics`, which protects against CVE-2026-114938 on JDKs older than 17.0.21.1, 21.0.13.1 and 25.0.5.1, error responses are generic, and passwords are limited to what BCrypt accepts
+- Fixes for Elasticsearch startup and indexing, React and Angular microfrontends, [the post-login redirect with OAuth2 and WebSockets](https://github.com/jhipster/generator-jhipster/pull/36558), TextBlob fields on PostgreSQL, the Angular service worker, [Cypress on Chrome 158](https://github.com/jhipster/generator-jhipster/pull/36573), service discovery in Docker Compose and Kubernetes deployments, and SQL Server integration tests
 
 ## Closed tickets and merged pull requests
 
