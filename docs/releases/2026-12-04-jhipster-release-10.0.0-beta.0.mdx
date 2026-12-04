@@ -1,0 +1,105 @@
+---
+title: Release 10.0.0-beta.0
+slug: /2026/12/04/jhipster-release-10.0.0-beta.0.html
+displayed_sidebar: docsSidebar
+sidebar_class_name: hidden
+---
+
+# JHipster release v10.0.0-beta.0
+
+This is the first beta release for JHipster v10.
+
+It includes [1,556 closed issues and pull requests on the main branch](https://github.com/jhipster/generator-jhipster/issues?q=is:closed+milestone:10.0.0-beta.0) since [9.4.0](/2026/09/17/jhipster-release-9.4.0.html), the last release from main. [9.5.0](/2026/12/04/jhipster-release-9.5.0.html), released today, came from the 9.x maintenance branch.
+
+Some of these changes affect the applications you generate in ways existing projects will need to adapt to, so please try the beta and tell us what breaks before v10.0.0. Blueprint authors, this means you too! If you're running JHipster 9 in production, upgrade to [9.5.0](/2026/12/04/jhipster-release-9.5.0.html) instead.
+
+## What's new?
+
+JHipster 10 changes how the clients handle sign-in, forms, and user management, so expect to update code you've customized in those areas. On the server, it moves to Spring Boot 4.2 and returns generic error responses.
+
+- Angular: the [account, login](https://github.com/jhipster/generator-jhipster/pull/36235) and [entity update forms](https://github.com/jhipster/generator-jhipster/pull/36248) use signal forms, and invalid forms [mark their fields on submit](https://github.com/jhipster/generator-jhipster/pull/36232) instead of disabling the save button
+- React: [sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36088) instead of a modal, and [user management and authorities are generated as entities](https://github.com/jhipster/generator-jhipster/pull/36021)
+- Vue: [components use `script setup`](https://github.com/jhipster/generator-jhipster/pull/35968), [sign in on a page](https://github.com/jhipster/generator-jhipster/pull/36089) instead of a modal, and the registration page [moved to `/account/register`](https://github.com/jhipster/generator-jhipster/pull/36214)
+- Angular and Vue [moved user management and authorities to `/admin`](https://github.com/jhipster/generator-jhipster/pull/36225)
+- [Spring Boot 4.2.0 and Spring Cloud 2026.0.0](https://github.com/jhipster/generator-jhipster/pull/36404), [generic error responses](https://github.com/jhipster/generator-jhipster/pull/36045), and passwords limited to what BCrypt accepts
+- [pnpm support](https://github.com/jhipster/generator-jhipster/pull/35861) in applications and workspaces
+- [`skipUserRegistration`](https://github.com/jhipster/generator-jhipster/pull/36083) generates an application where users can't register their own accounts
+- [Couchbase support is on par with the other databases](https://github.com/jhipster/generator-jhipster/pull/35444)
+- Blueprints can [compose generators from other packages](https://github.com/jhipster/generator-jhipster/pull/36312), and the JDL [accepts scoped blueprints](https://github.com/jhipster/generator-jhipster/pull/35723)
+- Node.js 24.15+ or 26.13+ is required; [Node 22 is no longer supported](https://github.com/jhipster/generator-jhipster/pull/36751)
+
+## Closed tickets and merged pull requests
+
+See the [10.0.0-beta.0 release notes on GitHub](https://github.com/jhipster/generator-jhipster/releases/tag/v10.0.0-beta.0) for more details.
+
+As always, **[you can view all closed tickets and merged pull requests](https://github.com/jhipster/generator-jhipster/issues?q=is:closed+milestone:10.0.0-beta.0)**.
+
+## How to install
+
+To install JHipster v10.0.0-beta.0:
+
+```
+npm install -g generator-jhipster@10.0.0-beta.0
+```
+
+It is also available using the JHipster Docker image, as it is automatically built from our source code.
+
+- [Docker Hub](https://hub.docker.com/r/jhipster/jhipster)
+
+## How to upgrade
+
+**Automatic upgrade**
+
+For an automatic upgrade, use the [JHipster upgrade sub-generator](/upgrading-an-application/) on an existing application:
+
+Upgrade your version of JHipster:
+
+```
+npm install -g generator-jhipster@10.0.0-beta.0
+```
+
+And then run the upgrade sub-generator:
+
+```
+jhipster upgrade
+```
+
+You can also use the [migrate blueprint](https://github.com/jhipster/generator-jhipster-migrate) for more advanced upgrade features.
+
+```
+npm i -g generator-jhipster-migrate
+jhipster-migrate
+```
+
+**Manual upgrades**
+
+For a manual upgrade, first upgrade your version of JHipster with:
+
+```
+npm install -g generator-jhipster@10.0.0-beta.0
+```
+
+If you have an existing project, it will still use the JHipster version with which it was generated.
+To upgrade your project, you must first delete its `node_modules` folder and then run:
+
+```
+jhipster
+```
+
+You can also update your entities one-by-one by running again the entity sub-generator, for example if your entity is named _Foo_, use:
+
+```
+jhipster entity Foo --single-entity
+```
+
+## Help and bugs
+
+If you find any issue with this release, don't hesitate to:
+
+- Add a bug to our [bug tracker](https://github.com/jhipster/generator-jhipster/issues?state=open)
+- Post a question on [Stack Overflow](http://stackoverflow.com/tags/jhipster/info)
+- Create a new discussion on [GitHub](https://github.com/jhipster/generator-jhipster/discussions)
+
+If the issue you have is an urgent bug or security issue, please:
+
+- Contact [@jhipster](https://twitter.com/jhipster) on Twitter
