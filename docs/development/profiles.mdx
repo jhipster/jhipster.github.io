@@ -5,7 +5,7 @@ last_update:
   date: 2026-09-27T00:00:00-00:00
 ---
 
-JHipster comes with two [Spring profiles](http://docs.spring.io/spring-boot/docs/current/reference/html/boot-features-profiles.html):
+JHipster comes with two [Spring profiles](https://docs.spring.io/spring-boot/reference/features/profiles.html):
 
 * `dev` for development: it focuses on ease of development and productivity
 * `prod` for production: it focuses on performance and scalability
@@ -43,7 +43,7 @@ If you want to package your application as an executable JAR file, package it wi
 
 To package an executable WAR file instead, run `npm run java:war:prod`.
 
-When you run your production application from a JAR or WAR file, the default is to use the same profile(s) as used during packaging. If you want to override this, you can explicitly provide an alternative in VM argument:
+When you run your production application from a JAR or WAR file, the default is to use the same profile(s) as used during packaging. If you want to override this, you can explicitly provide an alternative as a command-line argument:
 
 ```shell
 java -jar jhipster-0.0.1-SNAPSHOT.jar --spring.profiles.active=...
