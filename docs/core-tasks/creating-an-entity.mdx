@@ -53,14 +53,11 @@ Don't choose a short name for your entity (see <a href="https://github.com/jhips
 :::
 
 
-## JHipster UML and JDL Studio
+## JDL Studio
 
 This page describes how to create entities with JHipster using the standard command-line interface. If you want to create many entities, you might prefer to use a graphical tool.
 
-In that case, two options are available:
-
-* [JHipster UML](/jhipster-uml/), which allows you to use an UML editor.
-* [JDL Studio](https://start.jhipster.tech/jdl-studio/), our online tool to create entities and relationships using our domain-specific language [JDL](/jdl/intro/).
+In that case, you can use [JDL Studio](https://start.jhipster.tech/jdl-studio/), our online tool to create entities and relationships using our domain-specific language [JDL](/jdl/intro/).
 
 If you used the JDL Studio:
 
@@ -77,8 +74,6 @@ If you used the JDL Studio:
   ```shell
   jhipster jdl ./my-jdl-file.jdl --force
   ```
-
-* If you want to use JHipster UML instead of the `jdl` sub-generator, you need to install it by running `npm install -g jhipster-uml`, and then run `jhipster-uml yourFileName.jh`.
 
 
 ## Entity fields
@@ -100,13 +95,13 @@ JHipster supports many field types. This support depends on your database backen
 * `Long`: A Java Long.
 * `Float`: A Java Float.
 * `Double`: A Java Double.
-* `BigDecimal`: A [java.math.BigDecimal](https://docs.oracle.com/javase/8/docs/api/java/math/BigDecimal.html) object, used when you want exact mathematic calculations (often used for financial operations).
-* `LocalDate`: A [java.time.LocalDate](https://docs.oracle.com/javase/8/docs/api/java/time/LocalDate.html) object, used to correctly manage dates in Java.
-* `Instant`: A [java.time.Instant](https://docs.oracle.com/javase/8/docs/api/java/time/Instant.html) object, used to represent a timestamp, an instantaneous point on the time-line.
-* `ZonedDateTime`: A [java.time.ZonedDateTime](https://docs.oracle.com/javase/8/docs/api/java/time/ZonedDateTime.html) object, used to represent a local date-time in a given timezone (typically a calendar appointment). Note that time zones are neither supported by the REST nor by the persistence layers so you should most probably use `Instant` instead.
-* `Duration`: A [java.time.Duration](https://docs.oracle.com/javase/8/docs/api/java/time/Duration.html) object, used to represent an amount of time.
-* `LocalTime`: A [java.time.LocalTime](https://docs.oracle.com/javase/8/docs/api/java/time/LocalTime.html) object, used to represent a local time without timezone. Can be used to define business hours for example.
-* `UUID`: A [java.util.UUID](https://docs.oracle.com/javase/8/docs/api/java/util/UUID.html).
+* `BigDecimal`: A [java.math.BigDecimal](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/math/BigDecimal.html) object, used when you want exact mathematic calculations (often used for financial operations).
+* `LocalDate`: A [java.time.LocalDate](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalDate.html) object, used to correctly manage dates in Java.
+* `Instant`: A [java.time.Instant](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Instant.html) object, used to represent a timestamp, an instantaneous point on the time-line.
+* `ZonedDateTime`: A [java.time.ZonedDateTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/ZonedDateTime.html) object, used to represent a local date-time in a given timezone (typically a calendar appointment). Note that time zones are neither supported by the REST nor by the persistence layers so you should most probably use `Instant` instead.
+* `Duration`: A [java.time.Duration](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/Duration.html) object, used to represent an amount of time.
+* `LocalTime`: A [java.time.LocalTime](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/time/LocalTime.html) object, used to represent a local time without timezone. Can be used to define business hours for example.
+* `UUID`: A [java.util.UUID](https://docs.oracle.com/en/java/javase/21/docs/api/java.base/java/util/UUID.html).
 * `Boolean`: A Java Boolean.
 * `Enumeration`: A Java Enumeration object. When this type is selected, the sub-generator will ask you what values you want in your enumeration, and it will create a specific `enum` class to store them.
 * `Blob`: A Blob object, used to store some binary data. When this type is selected, the sub-generator will ask you if you want to store generic binary data, an image object, or a CLOB (long text). Images will be handled specifically on the Angular side, so they can be displayed to the end-user.
@@ -148,8 +143,6 @@ Entity relationships are not available with Cassandra. It is a fairly complex su
 
 Having a separate service class allows to have more complex logic compared to using a Spring REST Controller directly. Having a service layer (with or without an interface) will allow you to use DTOs (see next section).
 
-This is the same logic as using the Spring service sub-generator.
-
 
 ## Data Transfer Objects (DTOs)
 
@@ -163,14 +156,14 @@ Optionally, entities stored in SQL databases can be filtered using JPA. Here is 
 
 ## Pagination
 
-Please note that pagination is not available if you created your application with [Cassandra](/using-cassandra/). This will be added in a future release.
+Please note that pagination is not available if you created your application with [Cassandra](/using-cassandra/).
 
-Pagination uses [the Link header](http://tools.ietf.org/html/rfc5988), as in the [GitHub API](https://developer.github.com/v3/#pagination). JHipster provides a custom implementation of this specification on both the server (Spring MVC REST) and client (Angular/React) sides.
+Pagination uses [the Link header](http://tools.ietf.org/html/rfc5988), as in the [GitHub API](https://developer.github.com/v3/#pagination). JHipster provides a custom implementation of this specification on both the server (Spring MVC REST) and client (Angular/React/Vue) sides.
 
 When the entity is generated, JHipster provides 3 pagination options:
 
 * No pagination (in that case, the back-end won't be paginated)
-* A complete pagination system, based on [the Bootstrap pagination component](https://getbootstrap.com/docs/4.3/components/pagination/)
+* A complete pagination system, based on [the Bootstrap pagination component](https://getbootstrap.com/docs/5.3/components/pagination/)
 * An infinite scroll system, based on [ngx-infinite-scroll](https://github.com/orizens/ngx-infinite-scroll) with Angular, [react-infinite-scroll-component](https://github.com/ankeetmaini/react-infinite-scroll-component) with React and [VueUse's useIntersectionObserver](https://vueuse.org/core/useIntersectionObserver/) with Vue
 
 
@@ -180,7 +173,7 @@ The entity configuration is saved in a specific `.json` file, in the `.jhipster`
 
 When you run the entity sub-generator for an existing entity, you will be asked a question 'Do you want to update the entity? This will replace the existing files for this entity, all your custom code will be overwritten' with following options:
 
-* `Yes, re generate the entity` - This will regenerate your entity. Tip: This can be forced by passing a `--regenerate` flag when running the sub-generator
+* `Yes, regenerate the entity` - This will regenerate your entity. Tip: This can be forced by passing a `--regenerate` flag when running the sub-generator
 * `Yes, add more fields and relationships` - This will give you questions to add more fields and relationships
 * `Yes, remove fields and relationships` - This will give you questions to remove existing fields and relationships from the entity
 * `No, exit` - This will exit the sub-generator without changing anything
@@ -257,7 +250,7 @@ The generated files contain all the basic CRUD operations, and don't need to be 
 
 If you want to modify the generated code or the database schema, you should follow our [development guide](/development/)
 
-If you want some more complex business behaviors, you might need to add a Spring `@Service` class, using the service sub-generator.
+If you want some more complex business behaviors, you might need to add a Spring `@Service` class.
 
 ### You're done!
 
