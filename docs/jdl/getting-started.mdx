@@ -35,7 +35,7 @@ entity creation part and create only the json files in `.jhipster` folder.
 jhipster jdl ./my-jdl-file.jdl --json-only
 ```
 
-By default `jdl` regenerates only entities that have changed, if you want all your entities to be regenerated
+By default `jdl` asks before overwriting a file that has changed, if you want it to overwrite them without asking
 then pass in the `--force` flag.
 Please note that this will overwrite all your local changes to the entity files:
 
@@ -353,8 +353,7 @@ To know more about options, you can go to the [option page](/jdl/options)
 
 ## Deployments
 
-Finally, deployments can also be generated from a JDL file using the `deployment` keyword, compatible with JHipster
-v5.7 and above:
+Finally, deployments can also be generated from a JDL file using the `deployment` keyword:
 
 ```jdl
 deployment {
@@ -375,8 +374,6 @@ The resulting deployment will have:
 - deploymentType: `docker-compose`
 - appsFolders: `foo, bar`
 - dockerRepositoryName: `yourDockerLoginName`
-- serviceDiscoveryType: `consul`
-- gatewayType: `SpringCloudGateway`
 - directoryPath: `../`
 - etc.
 
@@ -425,8 +422,8 @@ entity A {
 If you already have entities in your application and wish to have a JDL file, don't worry! You don't have to write it from
 scratch as there's a sub-generator that does that for you.
 
-Run `jhipster export-jdl <FILE_NAME>` in your app's root folder and you'll have all your applications, entities,
-relationships and options exporting in a single JDL file.
+Run `jhipster export-jdl <FILE_NAME>` in your app's root folder and you'll have your application, entities,
+relationships and options exported in a single JDL file.
 
 Note: you can also not provide a file name to the sub-generator, the exported JDL file will be named after the app's
 base name. For instance, if your application's named 'mySuperApp' then your JDL file will be `mySuperApp.jdl`.
