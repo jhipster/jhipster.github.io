@@ -43,9 +43,8 @@ spring:
     host: smtp.gmail.com
     port: 587
     username: gmailuserid@gmail.com  #Replace this field with your Gmail username.
-    password: ************           #Replace this field with your Gmail password/App password.
+    password: ************           #Replace this field with your Gmail app password.
     protocol: smtp
-    tls: true
     properties.mail.smtp:
       auth: true
       starttls.enable: true
@@ -76,7 +75,6 @@ spring:
     username: outlookuserid@outlook.com  #Replace this field with your Outlook username.
     password: ************               #Replace this field with your Outlook password.
     protocol: smtp
-    tls: true
     properties.mail.smtp:
       auth: true
       starttls.enable: true
@@ -111,7 +109,6 @@ spring:
     username: yahoouserid@yahoo.com  #Replace this field with your Yahoo username.
     password: ************           #Replace this field with your Yahoo password.
     protocol: smtp
-    tls: true
     properties.mail.smtp:
       auth: true
       starttls.enable: true
@@ -120,7 +117,7 @@ spring:
 
 jhipster:       
   mail:
-    from: yahoouserid@gmail.com  #Replace this field with your Gmail username.
+    from: yahoouserid@yahoo.com  #Replace this field with your Yahoo username.
     [...]
 ```
 
@@ -144,7 +141,6 @@ spring:
     username: zohouserid@zoho.com   #Replace this field with your Zoho username.
     password: ************          #Replace this field with your Zoho password.
     protocol: smtp
-    tls: true
     properties.mail.smtp:
       auth: true
       starttls.enable: true
@@ -166,7 +162,6 @@ spring:
     username: ********************
     password: ********************************************
     protocol: smtps
-    debug: true
     properties.mail.smtp:
       starttls.enable: true
       starttls.required: true
