@@ -7,9 +7,7 @@ last_update:
 
 JHipster has support for `plugins`, and we call them `blueprints` and `modules`.
 
-Prior to JHipster v7.9.0, `modules` were Yeoman generators executed using `yo`, extended `generators-jhipster`'s `generator-base` class, and registered hooks to integrate into JHipster's workflow.
-
-As of JHipster v7.9.0, `modules` are `blueprints` with stand-alone generators (not blueprinted) and a custom CLI.
+`modules` are `blueprints` with stand-alone generators (not blueprinted) and a custom CLI.
 We will refer to them as standalone blueprints (or just blueprints) from now on.
 
 
@@ -45,8 +43,7 @@ JHipster has many official blueprints, some examples:
   - [JHipster.NET](https://github.com/jhipster/jhipster-dotnetcore) blueprint replaces the entire server side with .NET implementation.
   - [JHipster NodeJS](https://github.com/jhipster/generator-jhipster-nodejs) blueprint replaces the entire server side with NestJS implementation.
 - Backend Customization
-  - [JHipster Native](https://github.com/jhipster/generator-jhipster-native) blueprint customizes JHipster applications with Spring Native compatibility.
-    JHipster now also has experimental built-in GraalVM native support, enabled with `--graalvm-support` (`graalvmSupport` application option).
+  - [JHipster Native](https://github.com/jhipster/generator-jhipster-native) blueprint customizes JHipster applications with GraalVM native image compatibility.
 - Frontend
   - [Svelte Hipster](https://github.com/jhipster/generator-jhipster-svelte) blueprint replaces the entire client side with Svelte implementation.
 - Mobile
@@ -58,10 +55,12 @@ JHipster has many official blueprints, some examples:
 Each generator can be a side-by-side (SBS) blueprint. A SBS blueprint doesn't change the original generator's behavior but can customize the behavior and the result.
 A SBS blueprint makes easier to support multiple JHipster versions and port to a new JHipster version.
 
-To make the generator side-by-side, add this to the constructor:
+To make the generator side-by-side, pass the `sbsBlueprint` feature in the constructor:
 
 ```js
-this.sbsBlueprint = true;
+constructor(args, opts, features) {
+  super(args, opts, { ...features, sbsBlueprint: true });
+}
 ```
 
 Example: [server generator at Native Blueprint](https://github.com/jhipster/generator-jhipster-native/blob/bb9c042f6bc70a26ba8037e951c93dc1d1820983/generators/server/generator.mjs#L17).
@@ -97,15 +96,6 @@ Some benefits:
 ## Development and public API
 
 We still lack published JSDoc API documentation, so you will need to refer to the source code.
-
-The public API is what the `exports` of `generator-jhipster`'s `package.json` publishes:
-
-- `generator-jhipster`: the base generator classes and the path constants.
-- `generator-jhipster/generators/<generator>` (and `generator-jhipster/generators/<generator>/generators/<sub-generator>`): the generators to extend.
-- `generator-jhipster/generators/<generator>/support`: the helpers of each generator's `support` directory.
-- `generator-jhipster/cli`, `generator-jhipster/jdl`, `generator-jhipster/testing` and `generator-jhipster/utils`.
-
-Other modules, such as the `internal` directories of the generators, are not public API and can change in any release.
 
 
 ## Application configuration:
