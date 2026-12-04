@@ -67,13 +67,5 @@ For example, above you need to have a folder structure like this:
 
 ## Available deployment options
 
-The deployment options are the configuration options of the JHipster deployment generators, the JDL does not define
-them. `deploymentType` selects the generator (`docker-compose` or `kubernetes`). To list the options with their types,
-possible values and defaults, run:
-
-```shell
-jhipster describe docker-compose
-jhipster describe kubernetes
-```
-
-The importer reports an option that can't be set in JDL (`Unknown deployment option`).
+`deploymentType` selects the generator (`docker-compose` or `kubernetes`). The importer rejects an option that can't be
+set in JDL (`Found an invalid token`).
