@@ -16,18 +16,17 @@ A relationship works between two entities, and JHipster will generate the code f
 
 - Managing this relationship with JPA (or Spring Data R2DBC for reactive applications) in the generated entities
 - Creating the correct Liquibase changelog, in order for the relationship to exist in the database
-- Generating the Angular/React front-end so you can manage this relationship graphically in the user interface
+- Generating the front-end so you can manage this relationship graphically in the user interface
 
 
-## JHipster UML and JDL Studio
+## JDL Studio
 
 This page describes how to create relationships with JHipster using the standard command-line interface.  If you want to create many entities and relationships, you might prefer to use a graphical tool.
 
-In that case, three options are available:
+In that case, two options are available:
 
 - [JDL Studio](https://start.jhipster.tech/jdl-studio/), our online tool to create entities and relationships using our domain-specific language.
 - [JHipster IDE](/jhipster-ide/), a plugin that provides textual editing support of JDL files for popular IDEs.
-- Deprecated: _[JHipster UML](/jhipster-uml/), which allows you to use an UML editor._
 
 You can generate entities with relationships from a JDL file using the `jdl` sub-generator, by running `jhipster jdl your-jdl-file.jh`.
 
@@ -99,7 +98,7 @@ relationship OneToMany {
 }
 ```
 
-That's it, you now have a one-to-many relationship between those two entities! On the generated Angular/React client UI you will have a dropdown in `Car` to select a `Owner`.
+That's it, you now have a one-to-many relationship between those two entities! On the generated client UI you will have a dropdown in `Car` to select a `Owner`.
 
 
 ## A bidirectional many-to-one relationship
@@ -151,12 +150,12 @@ Generating relationships to other entities
 ? What is the other entity? Owner
 ? What is the name of the relationship? owner
 ? What is the type of the relationship? many-to-one
-? Do you want to generate a bidirectional relationship No
+? Do you want to generate a bidirectional relationship? No
 ? When you display this relationship on client-side, which field from 'Owner' do you want to use? This field will be displayed as a String, so it cannot be a Blob id
 ? Do you want to add any validation rules to this relationship? No
 ```
 
-This will work as in the previous example, but you won't be able to add or remove cars from the `Owner` entity. On the generated Angular/React client UI you will have a dropdown in `Car` to select a `Owner`.
+This will work as in the previous example, but you won't be able to add or remove cars from the `Owner` entity. On the generated client UI you will have a dropdown in `Car` to select a `Owner`.
 This is the corresponding JDL:
 
 ```
@@ -259,7 +258,7 @@ relationship OneToMany {
 }
 ```
 
-A `Car` can now have a driver and a owner, which are both `Person` entities. On the generated Angular/React client UI you will dropdowns in `Car` to select a `Person` for `owner` field and `driver` field.
+A `Car` can now have a driver and a owner, which are both `Person` entities. On the generated client UI you will have dropdowns in `Car` to select a `Person` for `owner` field and `driver` field.
 
 
 ## A many-to-many relationship
@@ -309,7 +308,7 @@ relationship ManyToMany {
 }
 ```
 
-That's it, you now have a many-to-many relationship between those two entities! On the generated Angular/React client UI you will have a multi-select dropdown in `Car` to select multiple `Driver` since `Car` is the owning side.
+That's it, you now have a many-to-many relationship between those two entities! On the generated client UI you will have a multi-select dropdown in `Car` to select multiple `Driver` since `Car` is the owning side.
 
 
 ## A one-to-one relationship
@@ -356,7 +355,7 @@ relationship OneToOne {
 }
 ```
 
-That's it, you now have a one-to-one relationship between those two entities! On the generated Angular/React client UI you will have a dropdown in `Car` to select a `Driver` since `Car` is the owning side.
+That's it, you now have a one-to-one relationship between those two entities! On the generated client UI you will have a dropdown in `Car` to select a `Driver` since `Car` is the owning side.
 
 [More information on using one-to-one with JPA Derived Identifiers](#using-jpa-derived-identifiersmapsid-for-one-to-one-relationship)
 
@@ -394,7 +393,7 @@ Generating relationships to other entities
 ? Do you want to add any validation rules to this relationship? No
 ```
 
-After doing this, a `Citizen` possesses a passport, but no `Citizen` instance is defined in `Passport`. On the generated Angular/React client UI you will have a dropdown in `Citizen` to select a `Passport` since `Citizen` is the owning side.
+After doing this, a `Citizen` possesses a passport. JHipster also adds a `citizen` back reference to `Passport` (`@OneToOne(mappedBy = "passport")`), so the relationship is generated as bidirectional. On the generated client UI you will have a dropdown in `Citizen` to select a `Passport` since `Citizen` is the owning side.
 This is the corresponding JDL:
 
 ```
