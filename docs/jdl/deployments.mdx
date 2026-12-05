@@ -17,7 +17,6 @@ deployment {
 
 - Similar to applications, deployment declaration works by specifying option keys & values
 
-
 ## Examples
 
 ### Basic example
@@ -50,8 +49,8 @@ deployment {
 }
 ```
 
-You can have one deployment per `deploymentType`. The applications defined in `appsFolders` should be in the same 
-folder where you are creating deployments or in the folder defined in `directoryPath`.
+You can have one deployment per `deploymentType`. The applications defined in `appsFolders` should be in the same
+folder where you are creating deployments or in the folder defined in `directoryPath` (`../` by default).
 
 For example, above you need to have a folder structure like this:
 
@@ -63,7 +62,6 @@ For example, above you need to have a folder structure like this:
 ├── kubernetes // will be created by the JDL
 └── docker-compose // will be created by the JDL
 ```
-
 
 ## Available deployment options
 
