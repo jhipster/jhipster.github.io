@@ -22,7 +22,7 @@ Add file `src/main/webapp/app/tsconfig.json` with the following content:
 }
 ```
 
-After that Visual Studio Code resolves path `app` if opening only folder `src/main/webapp/app`.
+After that Visual Studio Code resolves path `app` if opening only folder `src/main/webapp/app`. Vue applications define their `@/*` alias in `tsconfig.app.json` (the root `tsconfig.json` only references other files), so extend `../../../../tsconfig.app.json` instead.
 
 
 ## Possible solution 2
@@ -50,7 +50,11 @@ const removeImportAlias = function(dir, level, additionalPath) {
           if (!path) {
             path = './';
           }
-          const newContent = content.replace(/import \{ (.*) \} from 'app\/(.*)';/g, `import { $1 } from '${path}$2';`);
+          const newContent = content.replace(
+            /(from\s+|import\s*\(?\s*|mock\()(['"])app\/([^'"]+)\2/g,
+            (match, prefix, quote, modulePath) =>
+              `${prefix}${quote}${path}${modulePath}${quote}`,
+          );
           fs.writeFile(dir + file, newContent, 'utf8', function (err) {
             if (err) {
               console.log(err);
@@ -67,4 +71,5 @@ removeImportAlias(`./src/main/webapp/app/`, 0);
 
 * add `remove-import-alias.js` to the `ignores` of `eslint.config.ts`
 * run added script: `node remove-import-alias.js`
+* check that no import alias is left, for example with `grep -rn "'app/" src/main/webapp/app`, and fix any remaining import by hand
 * delete `app/*` from the file `tsconfig.json` from the section `compilerOptions.paths`
