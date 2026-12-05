@@ -94,6 +94,9 @@ In this case, you have to add the `SONAR_TOKEN` environment variable.
 
 The default is `jhipster/<baseName in kebab-case>`.
 
+With GitHub Actions, you have to add the `DOCKER_USERNAME` and `DOCKER_PASSWORD` secrets.
+With Jenkins, no question is asked: the pipeline publishes the image with Jib, so configure the authentication to the Docker registry on the Jenkins agent (see the Jib [Maven](https://github.com/GoogleContainerTools/jib/tree/master/jib-maven-plugin#authentication-methods) or [Gradle](https://github.com/GoogleContainerTools/jib/tree/master/jib-gradle-plugin#authentication-methods) authentication methods).
+
 ### Snyk: dependency scanning for security vulnerabilities
 
 You have to add the `SNYK_TOKEN` environment variable (check your [Snyk account](https://app.snyk.io/account))
