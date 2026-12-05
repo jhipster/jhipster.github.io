@@ -33,7 +33,7 @@ For all those tasks, use the terminal, for instance the internal terminal provid
 To use it within Visual Studio Code, you need to:
 
 - Run your application in a terminal, typically by typing `npm run app:start`
-- In another terminal, compile your application: `./mvnw compile`
+- In another terminal, compile your application: `./mvnw compile` (Maven) or `./gradlew classes` (Gradle)
 
 In the first terminal, your JHipster application should automatically redeploy, and use your new code.
 
@@ -46,6 +46,12 @@ Every generated Spring Boot application contains a `.devcontainer/` folder (`dev
 - installs recommended extensions (the Java and Spring Boot extension packs, Prettier, and ESLint when the application has a client)
 - forwards the application ports (for instance 8080, and the client development server ports)
 - enables Docker-in-Docker, so the Docker Compose files in `src/main/docker` can be used from inside the container
+
+:::note
+
+The generated `.devcontainer/Dockerfile` uses the `mcr.microsoft.com/vscode/devcontainers/java:0-<java>-bullseye` base image, which has no tag for the Java versions JHipster supports. Change its `FROM` line to `mcr.microsoft.com/devcontainers/java:1-${VARIANT}` (a `1-<java>-bullseye` tag) before building the container.
+
+:::
 
 
 ## Custom settings
