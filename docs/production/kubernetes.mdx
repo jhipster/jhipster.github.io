@@ -303,7 +303,7 @@ This depends on the setup of Prometheus operator and the access control policies
 
 > I have selected Prometheus, but my targets never get scraped
 
-Prometheus metrics are exported by default under `/management/prometheus`: check that they have not been disabled with the `management.prometheus.metrics.export.enabled` key
+The prod profile disables Prometheus metrics, and the generated Deployment enables them under `/management/prometheus` with the `MANAGEMENT_PROMETHEUS_METRICS_EXPORT_ENABLED=true` environment variable when Prometheus monitoring is selected: check that this variable is set on your Deployment.
 
 > My SQL-based microservice are stuck during Liquibase initialization when running multiple replicas
 
