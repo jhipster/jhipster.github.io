@@ -79,7 +79,7 @@ In this sample, we can see a few things:
   - `app1` uses `A, B and C`
   - `app2` uses `C and D`
   - `app3` uses `E` (`* except A, B, C, D, F`)
-- Each of these applications declare options and a **global** option in also declared.
+- Each of these applications declare options and a **global** option is also declared.
   - `app1` uses `dto` for `A, B and C`
   - `app2` uses `pagination` for `C` (because there's an exception)
   - `app3` uses `service` for `E`
@@ -100,6 +100,8 @@ Here's how files are generated:
 - `app3`:
   - `E`: will use `pagination with infinite-scroll` and `service E with serviceClass`
 
+Entities with `dto` also get `service with serviceClass` when no service option is set, so `A`, `B` and `C` use it too.
+
 This example illustrates the **shadowing** principle. Global options are supported and will be used by every declared
 application **unless** options are also declared in applications.
 
@@ -113,7 +115,7 @@ service * with serviceClass
 This basically means that `app3` will only use `E` and that the application's entities will use the `service` option,
 that means `E` and not `A to F`.
 
-Finally, there the `F` entity which isn't in any application and this entity will not be generated because of that.
+Finally, there is the `F` entity which isn't in any application and this entity will not be generated because of that.
 
 _Note: all regular options are supported at the moment._
 
@@ -288,7 +290,7 @@ See the [option section](#options-in-applications).
 
 ## Microservice workflow
 
-Dealing with microservices is a almost tricky, but the JDL gives you some options to handle your entities as you see fit.
+Dealing with microservices is a bit tricky, but the JDL gives you some options to handle your entities as you see fit.
 With the `microservice <ENTITIES> with <MICROSERVICE_APP_NAME>` you can specify which entity gets generated in which microservice.
 
 Take this setup for instance:
