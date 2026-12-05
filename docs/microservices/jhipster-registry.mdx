@@ -72,6 +72,7 @@ Please note that to use the `dev` and `composite` profile, you need to have a `c
 If you'd rather run the JHipster Registry from a Docker image, it is available on Docker Hub at [jhipster/jhipster-registry](https://hub.docker.com/r/jhipster/jhipster-registry/). A Docker Compose file to run this image, `src/main/docker/jhipster-registry.yml`, is generated in the gateways and microservices that use the JHipster Registry for service discovery:
 
 - run `npm run docker:jhipster-registry:up` to start the JHipster Registry. It will be available at [http://127.0.0.1:8761/](http://127.0.0.1:8761/).
+  It runs in the background; stop it with `npm run docker:jhipster-registry:down`, which also removes its volumes.
 
 Please read our [Docker Compose documentation](/docker-compose/) for more information on using the JHipster Registry with Docker Compose.
 
