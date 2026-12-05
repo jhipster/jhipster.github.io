@@ -2,7 +2,7 @@
 title: Deploying to Kubernetes
 slug: /kubernetes/
 last_update:
-  date: 2018-06-10T00:00:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 ## Overview
@@ -25,15 +25,15 @@ This sub-generator generates manifests that is deployed to [Kubernetes](http://k
 ## Limitations
 
 - Cassandra is not supported yet
-- Kubernetes v1.9+ is required
+- Kubernetes v1.19+ is required
 
 
 ## Pre-requisites
 
 You have to install:
 
-- [Docker](https://docs.docker.com/installation/#installation)
-- [kubectl](http://kubernetes.io/docs/user-guide/prereqs/)
+- [Docker](https://docs.docker.com/get-docker/)
+- [kubectl](https://kubernetes.io/docs/tasks/tools/)
 
 You must have a Docker registry. If you don’t have one, you can use the official [Docker Hub](https://hub.docker.com/).
 
@@ -71,13 +71,13 @@ Select your applications.
 
 Select the option.
 
-### Enter the admin password used to secure the JHipster Registry admin
+### Enter the admin password used to secure the JHipster Registry
 
 This question is only displayed if you choose microservices architecture with JHipster Registry.
 
 ### What should we use for the Kubernetes namespace?
 
-See the [documentation on namespace](http://kubernetes.io/docs/user-guide/namespaces/)
+See the [documentation on namespace](https://kubernetes.io/docs/concepts/overview/working-with-objects/namespaces/)
 
 ### What should we use for the base Docker repository name?
 
@@ -89,11 +89,9 @@ If you choose other registries like [Harbor](https://goharbor.io/), [Quay](https
 
 ### What command should we use for push Docker image to repository?
 
-The default command to push to Docker Hub is `docker image push`
+The default command to push to Docker Hub is `docker push`
 
-If you use Google Container Registry to publish your Docker images, it will be: `gcloud docker push`
-
-### Choose the Kubernetes service type for your edge services?
+### Choose the Kubernetes service type for your edge services
 
 Select the appropriate K8s routing type.
 
@@ -107,13 +105,7 @@ These are the standard prompts. In addition, other prompts will be shown based o
 When your application is already deployed, you can re-deploy it by building a new Docker image:
 
 ```shell
-./mvnw package -Pprod -DskipTests jib:dockerBuild
-```
-
-Or when using Gradle:
-
-```shell
-./gradlew -Pprod bootJar jibDockerBuild -x test
+npm run java:docker:prod
 ```
 
 ### Pushing to Docker Hub
@@ -174,7 +166,7 @@ kubectl scale deployment <app-name> --replicas <replica-count>
 The default way to update a running application in Kubernetes is to deploy a new image tag to your Docker registry and then deploy it using:
 
 ```shell
-kubectl set image deployment/<app-name>-app <app-name>=<new-image>
+kubectl set image deployment/<app-name> <app-name>-app=<new-image>
 ```
 
 Using livenessProbes and readinessProbe allows you to tell Kubernetes about the state of your applications, in order to ensure availability of your services. You will need a minimum of 2 replicas for every application if you want to have zero downtime deployment. This is because the rolling upgrade strategy first stops a running replica in order to place a new one. Running only one replica will cause a short downtime during upgrades.
@@ -187,11 +179,11 @@ Consequently, for microservices applications, the JHipster Kubernetes sub-genera
 
 ### Managing the JHipster Registry or Consul in Kubernetes
 
-For the JHipster Registry and Consul, [StatefulSets](https://kubernetes.io/docs/concepts/abstractions/controllers/statefulsets/) configurations are provided. Those are a certain kind of Kubernetes resources which can handle stateful applications and will let you scale your service registries for high availability. For more information on high-availability for Eureka and Consul refer to their respective documentation.
+For the JHipster Registry and Consul, [StatefulSets](https://kubernetes.io/docs/concepts/workloads/controllers/statefulset/) configurations are provided. Those are a certain kind of Kubernetes resources which can handle stateful applications and will let you scale your service registries for high availability. For more information on high-availability for Eureka and Consul refer to their respective documentation.
 
 ### Centralized configuration in Kubernetes
 
-Centralized configuration is also setup using either **Spring Cloud Config Server** (when using the JHipster Registry) or the **Consul Key/Value store** (when using Consul). By default, both configuration servers load their configuration from a Kubernetes [ConfigMap](http://kubernetes.io/docs/user-guide/configmap/) which contains property files in this format:
+Centralized configuration is also setup using either **Spring Cloud Config Server** (when using the JHipster Registry) or the **Consul Key/Value store** (when using Consul). By default, both configuration servers load their configuration from a Kubernetes [ConfigMap](https://kubernetes.io/docs/concepts/configuration/configmap/) which contains property files in this format:
 
 ```
 apiVersion: v1
@@ -205,7 +197,7 @@ data:
       security:
         authentication:
           jwt:
-            secret: secret
+            base64-secret: <your-base64-encoded-secret>
   gateway-prod.yml: |- # gateway application properties for the "prod" profile
     foo:
       bar: foobar
@@ -240,11 +232,7 @@ The sub-generator provides monitoring tools and configuration for usage with you
 
 ### Prometheus metrics
 
-If not already done, install the [Prometheus operator by CoreOS](https://github.com/coreos/prometheus-operator). You can quickly deploy the operator using
-
-```shell
-kubectl create -f https://raw.githubusercontent.com/coreos/prometheus-operator/master/bundle.yaml
-```
+The generated monitoring manifests deploy the [Prometheus operator](https://github.com/prometheus-operator/prometheus-operator) with your applications.
 
 :::info
 
@@ -255,7 +243,7 @@ More information on how to enable and protect prometheus metrics in your applica
 The Prometheus instance for your applications can be explored using
 
 ```shell
-kubectl get svc prometheus-appname
+kubectl get svc jhipster-prometheus
 ```
 
 
@@ -284,7 +272,7 @@ To avoid relying on Eureka or Consul, you'll need to disable service discovery a
 * When asked `Which service discovery server do you want to use?`, choose `No service discovery`
 
 A JHipster Gateway usually fronts the API calls and routing these calls using Spring Cloud Gateway. Without a service registry, routing via Spring Cloud Gateway won't work. You'll need to use Kubernetes Ingress to route the traffic to microservices.
-* When asked `Choose the kubernetes service type for your edge services`, choose `Ingress`.
+* When asked `Choose the Kubernetes service type for your edge services`, choose `Ingress`.
 
 
 ## Istio
@@ -292,8 +280,7 @@ A JHipster Gateway usually fronts the API calls and routing these calls using Sp
 You can deploy microservices into [Istio](https://istio.io)-enabled Kubernetes cluster. While Kubernetes manages microservices deployment and configuration, Istio can manage service to service communication, such as request-level load balancing, retries, circuit breakers, traffic routing/splitting, and more.
 
 To enable Istio support:
-* When asked `Do you want to configure Istio?`, choose one of the Istio options
-* When asked `Do you want to generate Istio route files`, choose `Yes` to generate default configuration for circuit breaking, etc.
+* When asked `Do you want to enable Istio?`, choose `Yes`. This also generates default Istio `DestinationRule` and `VirtualService` files for your applications, with configuration for circuit breaking, etc.
 
 
 ## Troubleshooting
@@ -304,7 +291,7 @@ Check the registry your Kubernetes cluster is accessing. If you are using a priv
 
 > My applications get stopped, before they can boot up
 
-This can occur, if your cluster has low resources (e.g. Minikube). Increase the `initialDelySeconds` value of livenessProbe of your deployments.
+This can occur, if your cluster has low resources (e.g. Minikube). Increase the `initialDelaySeconds` value of livenessProbe of your deployments.
 
 > My applications are starting very slow, despite I have a cluster with many resources
 
@@ -316,7 +303,7 @@ This depends on the setup of Prometheus operator and the access control policies
 
 > I have selected Prometheus, but my targets never get scraped
 
-This means your applications are probably not built using the `prometheus` profile in Maven/Gradle
+The prod profile disables Prometheus metrics, and the generated Deployment enables them under `/management/prometheus` with the `MANAGEMENT_PROMETHEUS_METRICS_EXPORT_ENABLED=true` environment variable when Prometheus monitoring is selected: check that this variable is set on your Deployment.
 
 > My SQL-based microservice are stuck during Liquibase initialization when running multiple replicas
 
@@ -379,7 +366,7 @@ This sub-generator generates manifests that is deployed to [Kubernetes](http://k
 
 ## Kubernetes-knative Prerequisites
 
-This sub-generator depends on Istio. In order to use the manifests generated by this sub-generator, you should have istio and kntaive installed in the cluster. Follow [this link](https://knative.dev/docs/install/) for installation instructions. It requires `knative 0.8.x or later`.
+This sub-generator depends on Istio. In order to use the manifests generated by this sub-generator, you should have istio and knative installed in the cluster. Follow [this link](https://knative.dev/docs/install/) for installation instructions. It requires `knative 0.8.x or later`.
 
 
 ## Kubernetes-knative Deployment
