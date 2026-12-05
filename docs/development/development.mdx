@@ -43,11 +43,15 @@ npm run app:start
 
 The application will be available on [http://localhost:8080](http://localhost:8080).
 
+`npm run app:start` runs `./mvnw` (or `./gradlew`).
+
 If you will use live reload with `npm start` then you can speed up server start up by excluding the client build tasks:
 
 ```shell
 npm run backend:start
 ```
+
+`npm run backend:start` runs the same command, but skips the client build: with Maven it adds `-Dskip.installnodenpm -Dskip.npm` (the names follow your Node.js package manager), and with Gradle it adds `-x webapp -x webapp_test`. Call the wrapper directly when you need to pass it other arguments.
 
 If you want more information on using Maven or Gradle, please go to [http://maven.apache.org](http://maven.apache.org) or [https://gradle.org](https://gradle.org)
 
