@@ -25,13 +25,13 @@ When the Elasticsearch option is selected:
 
 In development, JHipster expects an Elasticsearch instance running on `http://localhost:9200`, as configured by the `spring.elasticsearch.uris` property of `application-dev.yml`: there is no embedded instance.
 
-The easiest way to run an Elasticsearch instance is to use the provided Docker Compose configuration:
+When Spring Boot Docker Compose support is enabled (the default for monoliths and gateways that don't use H2 in development), the application starts this instance from `src/main/docker/services.yml` on startup. Otherwise, start it with the provided Docker Compose configuration:
 
 ```shell
 npm run docker:elasticsearch:up
 ```
 
-To use an Elasticsearch instance running elsewhere, set the `SPRING_ELASTICSEARCH_URIS` environment variable (or change the `spring.elasticsearch.uris` property in your `application-dev.yml`):
+To use an Elasticsearch instance running elsewhere, set the `SPRING_ELASTICSEARCH_URIS` environment variable (or change the `spring.elasticsearch.uris` property in your `application-dev.yml`), and set `spring.docker.compose.enabled` to `false` so the local container is not started:
 
 ```shell
 export SPRING_ELASTICSEARCH_URIS=http://my-elasticsearch-host:9200
