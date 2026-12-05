@@ -2,21 +2,21 @@
 title: Dependency Vulnerabilities Check
 slug: /dependency-vulnerabilities-check/
 last_update:
-  date: 2018-09-15T19:00:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 ## Why project dependencies should be checked
 
 JHipster uses many technologies, and the project is very careful at selecting them. But maybe the project missed one vulnerability in those many dependencies, or maybe you added or updated one dependency that triggered a new vulnerability.
 
-According to [OWASP Top 10 Most Critical Web Application Security Risks](https://www.owasp.org/index.php/Category:OWASP_Top_Ten_Project), using Components (ie. dependencies) with known vulnerabilities is ranked 9th, and there are many known stories of security breaches provided by (malicious or not) third-party dependencies.
+According to [OWASP Top 10 Most Critical Web Application Security Risks](https://owasp.org/Top10/2025/), software supply chain failures, which include using components (ie. dependencies) with known vulnerabilities, are ranked 3rd, and there are many known stories of security breaches provided by (malicious or not) third-party dependencies.
 
 
 ## Why the dependency check is not provided by default by JHipster
 
 Proposing a dependency check by default in JHipster build has been discussed a couple of times ([#6329](https://github.com/jhipster/generator-jhipster/issues/6329), [#8191](https://github.com/jhipster/generator-jhipster/issues/8191)). To summarise, it is complicated to have a realistic report (removing false-positive) and context dependent (security is always a trade off between the actual risk/criticity and the effort to prevent it).
 
-However we highly recommend using a dependency analysis tool such as [Dependabot](https://dependabot.com/) or [Snyk](https://snyk.io/) if you are using JHipster in production.  
+However we highly recommend using a dependency analysis tool such as [Dependabot](https://docs.github.com/en/code-security/dependabot) or [Snyk](https://snyk.io/) if you are using JHipster in production.  
 
 
 ## What to do if you detect a vulnerability in one of JHipster's dependencies
@@ -52,7 +52,7 @@ Add the owasp dependency-check plugin:
   <plugin>
       <groupId>org.owasp</groupId>
       <artifactId>dependency-check-maven</artifactId>
-      <version>5.2.4</version>
+      <version>13.0.0</version>
       <executions>
         <execution>
           <goals>
@@ -66,7 +66,7 @@ Add the owasp dependency-check plugin:
   ...
 </build>
 ```
-Running `./mvnw verify` will generate a dependency check report under the `target` directory.
+Running `npm run backend:unit:test` will generate a dependency check report under the `target` directory: the script runs `./mvnw verify`, and the `check` goal of the plugin runs in the `verify` phase.
 
 #### Using Gradle
 
@@ -77,7 +77,7 @@ Update the `build.gradle` file to apply the [OWASP dependency-check-gradle plugi
 ```gradle
 plugins {
   // Add the plugin in the existing plugins block
-  id "org.owasp.dependencycheck" version "5.2.4"
+  id "org.owasp.dependencycheck" version "13.0.0"
 
 }
 
@@ -86,10 +86,10 @@ if(project.hasProperty('strict-security')) {
 }
 ```
 
-Running `./gradlew dependencyCheckAnalyze` generates a dependency check report inside the `build/report` directory.
+Running `./gradlew dependencyCheckAnalyze` generates a dependency check report inside the `build/reports` directory.
 
 Updating continuous integration builds with a dependency check is done by running `./gradlew check -Pstrict-security`
 
 ### Checking on the client side
 
-Since version 6, NPM includes a security audit by default for each dependency installation. Check the [About security audits](https://docs.npmjs.com/getting-started/running-a-security-audit) page for more information.
+npm includes a security audit by default for each dependency installation. Check the [About security audits](https://docs.npmjs.com/getting-started/running-a-security-audit) page for more information.
