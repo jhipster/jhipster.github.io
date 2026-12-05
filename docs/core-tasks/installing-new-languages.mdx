@@ -130,16 +130,16 @@ If you would like to contribute a new language to the generator follow steps bel
 - Add the language to the `partialLanguages` array in [`generators/languages/support/languages.ts`](https://github.com/jhipster/generator-jhipster/blob/main/generators/languages/support/languages.ts) (optionally with `dayjsLocale`, `angularLocale` and `rtl`)
 
 ```ts
-{ name: 'New Language', displayName: 'New Language', languageTag: 'nl' },
+{ name: 'New Language', displayName: 'New Language', languageTag: 'xx' },
 ```
 
-- Duplicate the file [`generators/java/generators/i18n/templates/src/main/resources/i18n/messages_en.properties.ejs`](https://github.com/jhipster/generator-jhipster/blob/main/generators/java/generators/i18n/templates/src/main/resources/i18n/messages_en.properties.ejs) to `generators/java/generators/i18n/templates/src/main/resources/i18n/messages_nl.properties.ejs` and translate all the values to the new language.
+- Duplicate the file [`generators/server/generators/i18n/templates/src/main/resources/i18n/messages_en.properties.ejs`](https://github.com/jhipster/generator-jhipster/blob/main/generators/server/generators/i18n/templates/src/main/resources/i18n/messages_en.properties.ejs) to `generators/server/generators/i18n/templates/src/main/resources/i18n/messages_xx.properties.ejs` and translate all the values to the new language.
 
-- Duplicate the folder [`generators/client/generators/i18n/templates/src/main/webapp/i18n/en`](https://github.com/jhipster/generator-jhipster/tree/main/generators/client/generators/i18n/templates/src/main/webapp/i18n/en) to `generators/client/generators/i18n/templates/src/main/webapp/i18n/nl` and translate all the files inside it.
+- Duplicate the folder [`generators/languages/generators/i18n-bootstrap/templates/src/main/webapp/i18n/en`](https://github.com/jhipster/generator-jhipster/tree/main/generators/languages/generators/i18n-bootstrap/templates/src/main/webapp/i18n/en) to `generators/languages/generators/i18n-bootstrap/templates/src/main/webapp/i18n/xx` and translate all the files inside it.
 
-- Duplicate the file [`generators/client/generators/i18n/templates/entity/i18n/entity_en.json.ejs`](https://github.com/jhipster/generator-jhipster/blob/main/generators/client/generators/i18n/templates/entity/i18n/entity_en.json.ejs) to `generators/client/generators/i18n/templates/entity/i18n/entity_nl.json.ejs` and translate all the values within it.
+- Duplicate the file [`generators/languages/generators/i18n-bootstrap/templates/entity/i18n/en.json`](https://github.com/jhipster/generator-jhipster/blob/main/generators/languages/generators/i18n-bootstrap/templates/entity/i18n/en.json) to `generators/languages/generators/i18n-bootstrap/templates/entity/i18n/xx.json` and translate all the values within it.
 
-- Duplicate the file [`generators/java/generators/i18n/templates/src/test/resources/i18n/messages_en.properties.ejs`](https://github.com/jhipster/generator-jhipster/blob/main/generators/java/generators/i18n/templates/src/test/resources/i18n/messages_en.properties.ejs) to `generators/java/generators/i18n/templates/src/test/resources/i18n/messages_nl.properties.ejs` and translate all the values within it.
+- Duplicate the file [`generators/server/generators/i18n/templates/src/test/resources/i18n/messages_en.properties.ejs`](https://github.com/jhipster/generator-jhipster/blob/main/generators/server/generators/i18n/templates/src/test/resources/i18n/messages_en.properties.ejs) to `generators/server/generators/i18n/templates/src/test/resources/i18n/messages_xx.properties.ejs` and translate all the values within it.
 
 Submit a PR with all these changes.
 
