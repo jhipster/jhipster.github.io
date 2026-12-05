@@ -131,7 +131,7 @@ You would do that relationship for two reasons:
 - From a business point of view, you only use your entities in this way. So you don't want to have an API that allows developers to do something which doesn't make sense.
 - You have a small performance gain when using the `Owner` entity (as it won't have to manage the collection of cars).
 
-In that case, you would still create the `Owner` first, this time with no relationship:
+In that case, create the `Owner` first, this time with no relationship:
 
 ```
 jhipster entity Owner
@@ -189,7 +189,7 @@ relationship OneToMany {
 }
 ```
 
-But JHipster generates it as a bidirectional relationship: an `owner` many-to-one relationship is added to the `Car` entity.
+But JHipster generates it as a bidirectional relationship: an `ownerAsCar` many-to-one relationship is added to the `Car` entity.
 
 You have two solutions for this:
 
@@ -197,6 +197,7 @@ You have two solutions for this:
 - Modify the bidirectional mapping to transform it into a unidirectional mapping:
     - Remove the "mappedBy" attribute on your `@OneToMany` annotation
     - Generate the required join table: you can do a `mvn liquibase:diff` to generate that table, see the [documentation about using Liquibase diff](/development/)
+    - Remove the `ownerAsCar` field (`@ManyToOne`) from `Car`, and its column and foreign key constraint from the Liquibase changelogs
 
 
 ## Two one-to-many relationships on the same two entities
@@ -362,7 +363,7 @@ That's it, you now have a one-to-one relationship between those two entities! On
 
 ## A unidirectional one-to-one relationship
 
-A unidirectional one-to-one relationship means that the `citizen` instance can get its passport, but the `passport` instance can't get to its owner.
+A unidirectional one-to-one relationship means that the `citizen` instance can get its passport, but the `passport` instance can't get to its owner. With an SQL database, JHipster does not generate a true unidirectional one-to-one relationship: the `Passport` side always gets a back reference, as described below.
 
 ```
 Citizen (1) -----> (1) Passport
@@ -393,7 +394,7 @@ Generating relationships to other entities
 ? Do you want to add any validation rules to this relationship? No
 ```
 
-After doing this, a `Citizen` possesses a passport. JHipster also adds a `citizen` back reference to `Passport` (`@OneToOne(mappedBy = "passport")`), so the relationship is generated as bidirectional. On the generated client UI you will have a dropdown in `Citizen` to select a `Passport` since `Citizen` is the owning side.
+After doing this, a `Citizen` possesses a passport. JHipster also adds a back reference to `Passport` (`@OneToOne(mappedBy = "passport")`), named `citizen` after the answer to the "What is the name of this relationship in the other entity?" question, so the relationship is generated as bidirectional. On the generated client UI you will have a dropdown in `Citizen` to select a `Passport` since `Citizen` is the owning side.
 This is the corresponding JDL:
 
 ```
@@ -404,6 +405,8 @@ relationship OneToOne {
   Citizen{passport} to Passport
 }
 ```
+
+This JDL does not name the back reference, so it is named `citizenAsPassport`.
 
 ### Using JPA Derived Identifiers(@MapsId) for one-to-one relationship
 
