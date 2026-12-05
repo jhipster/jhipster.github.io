@@ -31,7 +31,7 @@ Now we need to make sure that `index.html` loads it by adding the script tag in 
 ```html
     ...
     <!-- jhipster-needle-add-resources-to-root - JHipster will add new resources here -->
-    <script src="env.js"></script>
+    <script src="/env.js"></script>
 ```
 and we tell the client build to copy it, as is, with the packaged code. With Angular, add it to the `assets` array of the build options in `angular.json`:
 ```json
@@ -41,7 +41,16 @@ and we tell the client build to copy it, as is, with the packaged code. With Ang
   "src/main/webapp/env.js"
 ],
 ```
-React and Vue applications are built with Vite; add the file to the `viteStaticCopy` targets of `vite.config.ts` instead.
+React and Vue applications built with Vite copy it with the `viteStaticCopy` plugin of `vite.config.ts` instead; add a target like this one:
+
+```ts
+{
+  src: normalizePath(fileURLToPath(new URL('./src/main/webapp/env.js', import.meta.url))),
+  dest: '.',
+},
+```
+
+React microservice and microfrontend applications have no `viteStaticCopy` block: add the `vite-plugin-static-copy` dependency, import `viteStaticCopy` from it and add `viteStaticCopy({ targets: [...] })` to the `plugins`. Vue applications built with Rsbuild copy it with the `output.copy` array of `rsbuild.config.ts`: add `{ from: './env.js', to: 'env.js' }` to it.
 
 We recommend adding the file to the `ignores` of `eslint.config.ts` for the clean syntax:
 ```
