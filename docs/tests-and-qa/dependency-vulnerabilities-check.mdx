@@ -66,7 +66,7 @@ Add the owasp dependency-check plugin:
   ...
 </build>
 ```
-Running `npm run backend:unit:test` will generate a dependency check report under the `target` directory.
+Running `npm run backend:unit:test` will generate a dependency check report under the `target` directory: the script runs `./mvnw verify`, and the `check` goal of the plugin runs in the `verify` phase.
 
 #### Using Gradle
 
