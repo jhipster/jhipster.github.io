@@ -100,7 +100,8 @@ jhipster:
             key: 0b32a651e6a65d5731e869dc136fb301b0a8c0e4
         authentication:
             jwt: # JHipster specific JWT implementation
-                # The secret token should be encoded using Base64 (you can type `echo 'secret-key'|base64` on your command line).
+                # The secret must be encoded in Base64 and, as tokens are signed with HS512, be at least 512 bits (64 bytes) long
+                # (you can type `openssl rand -base64 64` on your command line to generate one).
                 base64-secret: # JWT secret key encoded in Base64
                 token-validity-in-seconds: 86400 # Token is valid 24 hours
                 token-validity-in-seconds-for-remember-me: 2592000 # Remember me token is valid 30 days
@@ -139,13 +140,15 @@ jhipster:
     # The generated "application-dev.yml" enables it for monoliths and gateways, with an
     # explicit list of origins (the front-end development server and Ionic ports), as "*"
     # cannot be used together with "allow-credentials".
+    # The front-end development server port depends on the client framework: 4200 for Angular,
+    # 9000 for React and Vue (3000 for Vue with Rsbuild).
     # It is disabled in "prod" mode for security reasons, and for microservices
     # (as you are supposed to use a gateway to access them).
     # This configures a standard org.springframework.web.cors.CorsConfiguration
     # Note that "exposed-headers" is mandatory for JWT-based security, which uses
     # the "Authorization" header, and which is not a default exposed header.
     cors:
-        allowed-origins: "http://localhost:8100,https://localhost:8100,http://localhost:9000,https://localhost:9000"
+        allowed-origins: "http://localhost:8100,https://localhost:8100,http://localhost:4200,https://localhost:4200"
         allowed-methods: "*"
         allowed-headers: "*"
         exposed-headers: "Authorization,Link,X-Total-Count,X-${jhipster.clientApp.name}-alert,X-${jhipster.clientApp.name}-error,X-${jhipster.clientApp.name}-params"
