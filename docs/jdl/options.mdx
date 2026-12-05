@@ -24,7 +24,7 @@ service A with serviceClass
 service C with serviceImpl
 ```
 
-Where to find the available options is explained [here](#available-options).
+See [Available options](#available-options) for where to find the supported options.
 
 
 ## How to
@@ -336,9 +336,15 @@ _Not what you're looking for? Check the [application options](/jdl/applications#
 
 ### Entity options
 
-Entity and field options customize most aspects of the generation of an entity. They are free keys and values: there
-is no list of supported options, and an option takes precedence over any value JHipster would calculate. To see what
-can be customized, look at the TypeScript types of the entity, its fields and its relationships in the JHipster source
+The option name form only accepts the built-in entity options, and the `use` form only their values: `dto`,
+`service`, `pagination`, `search`, `microservice`, `angularSuffix`, `clientRootFolder`, `readOnly`, `embedded`,
+`filter`, `noFluentMethod`, `skipClient` and `skipServer`. Another name is rejected (`Unknown option: foo.`), and so is
+a value the option does not accept (`The 'pagination' option is not valid for value 'pager'.`).
+
+With annotations, entity and field options customize most aspects of the generation of an entity. They are free keys
+and values: there is no list of supported annotations, and an option takes precedence over any value JHipster would
+calculate. To see what can be customized, look at the TypeScript types of the entity, its fields and its
+relationships in the JHipster source
 ([`generators/base-application/entity.ts`](https://github.com/jhipster/generator-jhipster/blob/main/generators/base-application/entity.ts)).
 What the common entity options do is described in the entity documentation:
 [service](/creating-an-entity/#generating-a-separate-service-class-for-your-business-logic),
