@@ -65,7 +65,7 @@ As mappers are Spring Beans, they support dependency injection. One nice tip is 
 Here is an example code, fetching a `User` entity:
 ```java
 @Mapper(componentModel = "spring")
-public abstract class CarMapper {
+public abstract class CarMapper implements EntityMapper<CarDTO, Car> {
 
     @Autowired
     private UserRepository userRepository;
