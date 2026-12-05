@@ -35,9 +35,8 @@ entity creation part and create only the json files in `.jhipster` folder.
 jhipster jdl ./my-jdl-file.jdl --json-only
 ```
 
-By default `jdl` asks before overwriting a file that has changed, if you want it to overwrite them without asking
-then pass in the `--force` flag.
-Please note that this will overwrite all your local changes to the entity files:
+When regenerating, `jdl` asks before overwriting a file that you have changed. To overwrite such files without being
+asked, pass the `--force` flag. Please note that this will overwrite all your local changes to generated files:
 
 ```shell
 jhipster jdl ./my-jdl-file.jdl --force
