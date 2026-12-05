@@ -30,7 +30,7 @@ npm run docker:kafka:up
 
 A consumer (`broker/KafkaConsumer` class) is running and can be adapted to your needs.
 
-A producer (`broker/KafkaProducer` class) is also available, and messages can be published through a REST endpoint (`<appName>KafkaResource` class).
+A producer (`broker/KafkaProducer` class) is also available, and messages can be published through a REST endpoint (`<AppName>KafkaResource` class).
 
 
 ## Running the app
@@ -38,13 +38,15 @@ A producer (`broker/KafkaProducer` class) is also available, and messages can be
 Allow access to the endpoint in `SecurityConfiguration.java`:
 
 ```java
-.requestMatchers("/api/<appName>-kafka/publish").permitAll()
+.requestMatchers("/api/<app-name>-kafka/publish").permitAll()
 ```
 
-(use `.pathMatchers(...)` in a reactive application)
+(`<app-name>` is your application's base name in kebab-case, for example `my-app`; use `.pathMatchers(...)` in a reactive application)
 
 If you invoke the endpoint with a `POST` request, you should see the message logged to the console:
 
 ```shell
-curl -X POST 'http://localhost:8080/api/<appName>-kafka/publish?message=...'
+curl -X POST 'http://localhost:8080/api/<app-name>-kafka/publish?message=...'
 ```
+
+This example assumes JWT authentication. With session or OAuth 2.0 authentication, CSRF protection rejects a `POST` without a token: send the `XSRF-TOKEN` cookie and the `X-XSRF-TOKEN` header, or call the endpoint from the application's UI.
