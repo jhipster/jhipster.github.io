@@ -131,7 +131,8 @@ export default FooSlice.reducer;
 In order to access your store and update the current application state, you need to dispatch
 actions to the store as mentioned previously. Asynchronous actions, like calls to the REST API,
 are created with Redux Toolkit's `createAsyncThunk`, which dispatches **pending**, **fulfilled** and
-**rejected** actions that the slice handles with the `isPending` and `isFulfilled` matchers.
+**rejected** actions. The slice handles the pending and fulfilled ones with the `isPending` and `isFulfilled`
+matchers, and `createEntitySlice` handles the rejected ones for every entity.
 
 Here is an action to access the store:
 
