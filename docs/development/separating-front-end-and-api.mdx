@@ -43,7 +43,7 @@ If you have separate teams working on the front-end and back-end, you have two s
 
 Once the front-end and back-end have been separated, the issue will be how to handle HTTP requests:
 
-- All API calls will use a `/api` prefix. There is also a specific `SERVER_API_URL` constant that can enrich this prefix. It is defined in the `define` section of `angular.json` (or in `build-plugins/define-esbuild.ts`) for Angular, and in the `define` section of `vite.config.ts` (or `rsbuild.config.ts`) for React and Vue. For example, you can use `"http://api.jhipster.tech:8081/"` as a back-end API server (If you do this, please read our documentation on CORS below).
+- All API calls will use a `/api` prefix. There is also a specific `SERVER_API_URL` constant that can enrich this prefix. It is defined in the `define` section of `angular.json` (or in `build-plugins/define-esbuild.ts`) for Angular, in the `define` section of `vite.config.ts` for React, and in the `define` section of `vite.config.ts` or `rsbuild.config.ts` for Vue. For example, you can use `"http://api.jhipster.tech:8081/"` as a back-end API server (If you do this, please read our documentation on CORS below).
 - `/index.html` should not be cached by the browser or server.
 - Calls to `/` that serve static assets (from the front-end) and `/content` (which contains the static content, like images and CSS) should be cached in production, as those assets are hashed.
 - Calls to a non-existent route should forward the request to `index.html`. This is normally handled in the backend through `SpaWebFilter`. When deploying the client separately, this needs to be configured.  See the [Angular](https://angular.dev/tools/cli/deployment#server-configuration) documentation for several examples.
@@ -51,7 +51,7 @@ Once the front-end and back-end have been separated, the issue will be how to ha
 
 ## Using the dev server proxy
 
-In `dev` mode, JHipster uses a front-end dev server (the Angular CLI dev server, Vite or Rsbuild) for hot-reload of the front-end application. This dev server has a proxy that will route requests from `/api` (and the other back-end paths, like `/management`) to a back-end server (by default, `http://localhost:8080`). It is configured in `proxy.config.mjs` for Angular, and in `vite.config.ts` (or `rsbuild.config.ts`) for React and Vue.
+In `dev` mode, JHipster uses a front-end dev server (the Angular CLI dev server, Vite or Rsbuild) for hot-reload of the front-end application. This dev server has a proxy that will route requests from `/api` (and the other back-end paths, like `/management`) to a back-end server (by default, `http://127.0.0.1:8080`). It is configured in `proxy.config.mjs` for Angular, in `vite.config.ts` for React, and in `vite.config.ts` or `rsbuild.config.ts` for Vue.
 
 This only works in `dev` mode, but this is a very powerful way of accessing different API servers from the front-end.
 
