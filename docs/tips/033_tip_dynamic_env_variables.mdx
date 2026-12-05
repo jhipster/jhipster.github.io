@@ -2,7 +2,7 @@
 title: Dynamic environment variables in the front end
 slug: /tips/033_tip_dynamic_env_variables.html
 last_update:
-  date: 2020-07-01T10:50:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 __Tip submitted by [@yelhouti](https://github.com/yelhouti)__
@@ -18,11 +18,11 @@ window.__env = window.__env || {};
 window.__env.myDynamicVariable = 'http://127.0.0.1:8090';
 ```
 
-The code below creates a global `__env` variable if not already declared.
+The code above creates a global `__env` variable if not already declared.
 
 it can be accessed in your angular files but we recommend exposing it through constants.ts like this:
 ```typescript
-@ts-ignore
+// @ts-ignore
 export const MY_DYNAMIC_VARIABLE = window.__env.myDynamicVariable;
 ```
 When using kubernetes, a file with this format can be mounted as a configMap, this is why we keep such a simple key value syntax.
@@ -31,17 +31,28 @@ Now we need to make sure that `index.html` loads it by adding the script tag in 
 ```html
     ...
     <!-- jhipster-needle-add-resources-to-root - JHipster will add new resources here -->
-    <script src="env.js"></script>
+    <script src="/env.js"></script>
 ```
-and we tell webpack to copy it, as is, with the packaged code:
-```javascript
-// jhipster-needle-add-assets-to-webpack - JHipster will add/remove third-party resources in this array
-{ from: './<%= MAIN_SRC_DIR %>env.js', to: 'env.js' },
+and we tell the client build to copy it, as is, with the packaged code. With Angular, add it to the `assets` array of the build options in `angular.json`:
+```json
+"assets": [
+  "src/main/webapp/content",
+  ...
+  "src/main/webapp/env.js"
+],
+```
+React and Vue applications built with Vite copy it with the `viteStaticCopy` plugin of `vite.config.ts` instead; add a target like this one:
+
+```ts
+{
+  src: normalizePath(fileURLToPath(new URL('./src/main/webapp/env.js', import.meta.url))),
+  dest: '.',
+},
 ```
 
-We recommend adding the file to the `.eslintignore.ejs` for the clean syntax:
-```
-src/main/webapp/env.js
-```
+React microservice and microfrontend applications have no `viteStaticCopy` block: add the `vite-plugin-static-copy` dependency, import `viteStaticCopy` from it and add `viteStaticCopy({ targets: [...] })` to the `plugins`. Vue applications built with Rsbuild copy it with the `output.copy` array of `rsbuild.config.ts`: add `{ from: './env.js', to: 'env.js' }` to it.
 
-Next step is to work on a blueprint that does all of this.
+We recommend adding the file to the `ignores` of `eslint.config.ts` for the clean syntax:
+```
+'src/main/webapp/env.js'
+```
