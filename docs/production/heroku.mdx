@@ -262,7 +262,7 @@ heroku open --remote docker
 
 **NOTE**: You will **NOT** be able to login to your JHipster app using the admin account the Okta add-on provisions. To make sure you're not logged in with that account, we suggest you use a new private window to log in.
 
-If you test your Dockerized JHipster app on [securityheaders.com](https://securityheaders.com), you'll see it scores an **A**!
+To check your deployed app's HTTP security headers, enter its public domain in [Security Headers](https://securityheaders.com) or the [Ironfang Security Headers Checker](https://ironfang.com/tools/security-headers-checker). If the home page redirects to a sign-in page, the report may describe that page. After signing in, open the Network tab in your browser's developer tools, reload the app, and inspect the response headers for the main document.
 
 
 ## Deploying Microservices
