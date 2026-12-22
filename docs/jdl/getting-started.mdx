@@ -2,7 +2,7 @@
 title: JHipster Domain Language (JDL) - Getting Started
 slug: /jdl/getting-started
 last_update:
-  date: 2021-03-08T12:00:00-00:00
+  date: 2026-12-05T12:00:00-00:00
 ---
 
 In this page, you'll learn about the JDL and how to create applications and everything around them.
@@ -305,12 +305,12 @@ entity C
 readOnly A
 dto * with mapstruct
 service * with serviceImpl
-paginate A, B with pager
+pagination A, B with pagination
 ```
 
 There a some interesting things happening here:
 
-- `dto`, `paginate` and `service` are binary options as they need an entity list and a value
+- `dto`, `pagination` and `service` are binary options as they need an entity list and a value
   - `with` is used to specify the option value
   - note the `*` which means the option is to be applied to all the entities
 - `readOnly` is an unary option, that means that such options only take an entity list
@@ -329,12 +329,12 @@ Annotations are another way to declare options, let's rewrite the previous examp
 @readOnly
 @dto(mapstruct)
 @service(serviceImpl)
-@paginate(pager)
+@pagination(pagination)
 entity A
 
 @dto(mapstruct)
 @service(serviceImpl)
-@paginate(pager)
+@pagination(pagination)
 entity B
 
 @dto(mapstruct)
