@@ -234,15 +234,6 @@
       ]
     },
     {
-      "name": "Sudharaka Palamakumbura",
-      "image": "https://avatars.githubusercontent.com/u/12435965?v=3",
-      "links": [
-        { "name": "x", "href": "https://x.com/PSudharaka" },
-        { "name": "linkedin", "href": "https://ca.linkedin.com/in/sudharakap" },
-        { "name": "github", "href": "https://github.com/sudharakap" }
-      ]
-    },
-    {
       "name": "Matt Raible",
       "image": "https://avatars.githubusercontent.com/u/17892?v=3",
       "links": [
@@ -494,6 +485,15 @@
           "href": "https://www.linkedin.com/in/pvlissidis/?originalSubdomain=gr"
         },
         { "name": "github", "href": "https://github.com/pvliss" }
+      ]
+    },
+    {
+      "name": "Sudharaka Palamakumbura",
+      "image": "https://avatars.githubusercontent.com/u/12435965?v=3",
+      "links": [
+        { "name": "x", "href": "https://x.com/PSudharaka" },
+        { "name": "linkedin", "href": "https://ca.linkedin.com/in/sudharakap" },
+        { "name": "github", "href": "https://github.com/sudharakap" }
       ]
     }
   ]
