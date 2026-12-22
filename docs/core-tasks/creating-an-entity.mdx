@@ -2,7 +2,7 @@
 title: Creating an entity
 slug: /creating-an-entity/
 last_update:
-  date: 2018-09-04T00:00:00-00:00
+  date: 2026-12-05T00:00:00-00:00
 ---
 
 _**Please check our [video tutorial](/video-tutorial) on creating a new JHipster application!**_
@@ -110,6 +110,16 @@ JHipster supports many field types. This support depends on your database backen
 ## Validation
 
 Validation can be set up for each field. Depending on the field type, different validation options will be available.
+
+Each field type accepts these validations (with the type names of the JDL, where an enumeration is `Enum` and the Blob
+types are `Blob`, `AnyBlob`, `ImageBlob` and `TextBlob`):
+
+| Field type                                                                                              | Validations                                     |
+| ------------------------------------------------------------------------------------------------------- | ----------------------------------------------- |
+| `String`                                                                                                | required, unique, minlength, maxlength, pattern |
+| `Integer`, `Long`, `BigDecimal`, `Float`, `Double`                                                      | required, unique, min, max                      |
+| `Blob`, `AnyBlob`, `ImageBlob`                                                                          | required, unique, minbytes, maxbytes            |
+| `Enum`, `Boolean`, `LocalDate`, `ZonedDateTime`, `Instant`, `Duration`, `LocalTime`, `UUID`, `TextBlob` | required, unique                                |
 
 Validation will be automatically generated on:
 

@@ -2,7 +2,7 @@
 title: JHipster Domain Language (JDL) - Entities & fields
 slug: /jdl/entities-fields
 last_update:
-  date: 2019-10-27T12:00:00-00:00
+  date: 2026-09-27T12:00:00-00:00
 ---
 
 ## Syntax
@@ -24,10 +24,10 @@ entity <entity name> [(<table name>)] {
 - `<field type>` the JHipster supported type of the field,
 - and as an option:
   - `<entity javadoc>` the documentation of the entity,
-  - `<entity annotation>` the options for the entity (see [OptionsEntity][] for a complete list of available options),
+  - `<entity annotation>` the options for the entity (see [OptionsEntity][]),
   - `<table name>` the database table name (if you want to specify something different that the name automatically computed from the entity name),
   - `<field javadoc>` the documentation of the field,
-  - `<field annotation>` the options for the field (see [OptionsField][] for a complete list of available options),
+  - `<field annotation>` the options for the field (see [OptionsField][]),
   - `<validation>` the validations for the field.
 
 
@@ -76,12 +76,10 @@ entity A {
 ### Blob declaration
 
 JHipster gives a great choice as one can choose between an image type or any binary type. JDL lets you do the same.
-Create a custom type (see DataType) with the editor, name it according to these conventions:
+Use one of these field types:
   - `AnyBlob` or `Blob` to create a field of the "any" binary type;
   - `ImageBlob` to create a field meant to be an image.
   - `TextBlob` to create a field for a CLOB (long text).
-
-And you can create as many DataTypes as you like.
 
 ### Regular expressions
 
@@ -136,7 +134,7 @@ entity A {
 }
 ```
 
-Here A's name will be commented with `My super field`, B with `My other super field`.
+Here A's name will be commented with `My super field`, count with `My other super field`.
 
 Yes, commas are not mandatory but it's wiser to have them so as not to make mistakes in the code.
 **If you want to mix commas and following comments, beware!**
@@ -152,28 +150,13 @@ A's name won't have the comment, because the count will.
 
 ## Field types and validations
 
-Each field type has its own validation list. Here are the types supported in the JDL:
+Field types and the validations each type accepts are JHipster definitions, not part of the JDL itself. The field types
+are described in [Field types](/creating-an-entity/#field-types) and the Blob types in
+[Blob declaration](#blob-declaration) above; the validations each type accepts are listed in
+[Validation](/creating-an-entity/#validation).
 
-|JDL type      |Validations                                    |
-|--------------|-----------------------------------------------|
-|String        |required, minlength, maxlength, pattern, unique|
-|Integer       |required, min, max, unique                     |
-|Long          |required, min, max, unique                     |
-|BigDecimal    |required, min, max, unique                     |
-|Float         |required, min, max, unique                     |
-|Double        |required, min, max, unique                     |
-|Enum          |required, unique                               |
-|Boolean       |required, unique                               |
-|LocalDate     |required, unique                               |
-|ZonedDateTime |required, unique                               |
-|Instant       |required, unique                               |
-|Duration      |required, unique                               |
-|LocalTime     |required, unique                               |
-|UUID          |required, unique                               |
-|Blob          |required, minbytes, maxbytes, unique           |
-|AnyBlob       |required, minbytes, maxbytes, unique           |
-|ImageBlob     |required, minbytes, maxbytes, unique           |
-|TextBlob      |required, unique                               |
+The importer reports a validation that the type of the field does not accept, for instance
+`The validation 'min' isn't supported for the type 'Boolean'.`
 
 
 [OptionsEntity]: /jdl/options/#entity-options "Options"
