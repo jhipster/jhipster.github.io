@@ -2,11 +2,10 @@
 title: JHipster Domain Language (JDL) - Getting Started
 slug: /jdl/getting-started
 last_update:
-  date: 2021-03-08T12:00:00-00:00
+  date: 2026-12-05T12:00:00-00:00
 ---
 
 In this page, you'll learn about the JDL and how to create applications and everything around them.
-
 
 ## Generating content
 
@@ -77,7 +76,6 @@ application from this sample.
 
 You'll see that, with this little sample, you've managed to create an application from scratch.
 
-
 ## Using a remote JDL file
 
 You can also use an URL with the `jdl` command. Just pass the URL instead of the file name as below
@@ -93,7 +91,6 @@ You can also fetch a remote JDL file from our [JDL sample repository](https://gi
 ```shell
 jhipster jdl default.jdl
 ```
-
 
 ## Generating applications
 
@@ -120,7 +117,6 @@ Let's break it down:
 
 This is how you create an application using the JDL.
 To see all supported application options, head to [this page](/jdl/applications).
-
 
 ## Generating entities
 
@@ -183,7 +179,6 @@ entity C
 
 This is especially useful in microservice architectures.
 
-
 ## Generating fields
 
 Fields are declared in entities, by specifying a body to an entity:
@@ -210,7 +205,6 @@ entity MyEntity {
 
 Validations depend on the field type, and are also detailed in the [entities & fields page](/jdl/entities-fields).
 
-
 ## Enumerations
 
 Enumerations are types with fixed values:
@@ -231,7 +225,6 @@ Notice how enumeration's values are optional.
 They only have one validation: `required`.
 
 You can check the dedicated [enum page](/jdl/enums) for details about enums.
-
 
 ## Adding relationships
 
@@ -292,7 +285,6 @@ In this example we can see:
 
 To know more about relationships, you can go to the dedicated [relationship page](/jdl/relationships)
 
-
 ## Options
 
 The same way you can apply options to entities in the CLI, you can also do that in the JDL:
@@ -348,7 +340,6 @@ This example and the previous are equivalent as they can be used to generate the
 
 To know more about options, you can go to the [option page](/jdl/options)
 
-
 ## Deployments
 
 Finally, deployments can also be generated from a JDL file using the `deployment` keyword, compatible with JHipster
@@ -394,8 +385,7 @@ deployment {
 ```
 
 Those options are only a sample of what's available in the JDL.
-The complete list of options is available in the deployment page, [here](/jdl/deployments).
-
+The deployment declaration is described in the [deployments page](/jdl/deployments).
 
 ## Constants
 
@@ -416,7 +406,6 @@ entity A {
   count Integer min(DEFAULT_MIN) max(DEFAULT_MAX)
 }
 ```
-
 
 ## Exporting to a JDL file
 
