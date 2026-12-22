@@ -2,7 +2,7 @@
 title: Configuring a corporate proxy
 slug: /configuring-a-corporate-proxy/
 last_update:
-  date: 2016-08-18T08:00:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 When JHipster is used in a company, you probably will need to configure all tools to bypass the corporate proxy.
@@ -46,19 +46,16 @@ https_proxy=http://username:password@host:port
 
 ## Git configuration
 
-Use these commands:
+Use this command:
 
 ```shell
 git config --global http.proxy http://username:password@host:port
-git config --global https.proxy http://username:password@host:port
 ```
 
 Or you can edit directly your `~/.gitconfig` file:
 
 ```
 [http]
-        proxy = http://username:password@host:port
-[https]
         proxy = http://username:password@host:port
 ```
 
@@ -126,22 +123,9 @@ systemProp.https.nonProxyHosts=local.net|some.host.com
 
 ### Native Docker
 
-Depending on your OS, you have to edit a specific file (`/etc/sysconfig/docker` or `/etc/default/docker`).
+Set the proxy in the `proxies` section of the Docker daemon configuration file (`/etc/docker/daemon.json`), then restart the docker service with: `sudo systemctl restart docker`.
+See this [page from docker](https://docs.docker.com/engine/daemon/proxy/) to configure the proxy.
 
-Then, you have to restart the docker service with: `sudo service docker restart`.
+### Docker Desktop
 
-It will not apply to systemd. See this [page from docker](https://docs.docker.com/engine/admin/systemd/#http-proxy)
-to configure the proxy.
-
-### Docker with docker-machine
-
-You can create your docker-machine with:
-
-```shell
-docker-machine create -d virtualbox \
-    --engine-env HTTP_PROXY=http://username:password@host:port \
-    --engine-env HTTPS_PROXY=http://username:password@host:port \
-    default
-```
-
-Or you can edit the file `~/.docker/machine/machines/default/config.json`.
+With Docker Desktop, configure the proxy in the **VM resources > Proxies** section of the settings. See the [Docker Desktop documentation](https://docs.docker.com/desktop/settings-and-maintenance/settings/#proxies).
