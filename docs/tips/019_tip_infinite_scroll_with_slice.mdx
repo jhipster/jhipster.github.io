@@ -2,7 +2,7 @@
 title: Boost infinite scroll performance with Slice
 slug: /tips/019_tip_infinite_scroll_with_slice.html
 last_update:
-  date: 2016-11-12T22:22:00-00:00
+  date: 2026-09-27T00:00:00-00:00
 ---
 
 __Tip submitted by [@nkolosnjaji](https://github.com/nkolosnjaji)__
@@ -13,7 +13,7 @@ __Tip submitted by [@nkolosnjaji](https://github.com/nkolosnjaji)__
 Pagination with infinite scrolling is using Spring Data Page to retrieve entities from your database.
 This will trigger two queries, one to fetch entities and second for `count all` to determine the total items for paging. Infinite scrolling doesn't need information about the total size but only if there is a next page to load. To avoid `count all` query which can be an expensive operation when working with large datasets, use [Slice](http://docs.spring.io/spring-data/commons/docs/current/api/org/springframework/data/domain/Slice.html) instead of Page which will boost performance of infinite scrolling.
 
-We will use a custom HTTP header `X-Has-Next-Page` to send information to front-end infinite-scroll plugin.
+We will send a `Link` header with a `next` link only when there is a next page, and a `first` link, so the generated Angular, React and Vue infinite-scroll lists work without any change.
 
 * Define new method in your Entity repository:
 
@@ -21,46 +21,40 @@ We will use a custom HTTP header `X-Has-Next-Page` to send information to front-
 Slice<YourEntity> findSliceBy(Pageable pageable);
 ```
 
-* Define new static method in `PaginationUtil.java` located in `web/rest/util` package
+* Define a new static method that builds the header. `PaginationUtil` is provided by the JHipster framework library (`tech.jhipster.web.util.PaginationUtil`) and cannot be edited, so add the method to your own utility class, for example `SliceUtil`:
 
 ```java
-public static HttpHeaders generateSliceHttpHeaders(Slice<?> slice) {
+public static HttpHeaders generateSliceHttpHeaders(UriComponentsBuilder uriBuilder, Slice<?> slice) {
+  StringBuilder link = new StringBuilder();
+  if (slice.hasNext()) {
+    link.append(prepareLink(uriBuilder, slice.getNumber() + 1, slice.getSize(), "next")).append(",");
+  }
+  link.append(prepareLink(uriBuilder, 0, slice.getSize(), "first"));
   HttpHeaders headers = new HttpHeaders();
-  headers.add("X-Has-Next-Page", "" + slice.hasNext());
+  headers.add(HttpHeaders.LINK, link.toString());
   return headers;
 }
+
+private static String prepareLink(UriComponentsBuilder uriBuilder, int pageNumber, int pageSize, String relType) {
+  String uri = uriBuilder
+    .replaceQueryParam("page", Integer.toString(pageNumber))
+    .replaceQueryParam("size", Integer.toString(pageSize))
+    .toUriString()
+    .replace(",", "%2C")
+    .replace(";", "%3B");
+  return "<" + uri + ">; rel=\"" + relType + "\"";
+}
 ```
+
+The links keep the other query parameters of the request, such as `sort`: Angular takes the page, size and sort of its next request from the `next` link, and React and Vue take the next page number from it. The `first` link is always sent, because the React client expects a `Link` header on every response.
 
 * Modify REST controller to call Slice instead of Page and generate new HTTP headers.
 
 ```java
 @GetMapping("/<YourEntities>")
-@Timed
-public ResponseEntity<List<Repo>> getAllRepos(Pageable pageable)
-    throws URISyntaxException {
-    Slice<YourEntity> slice = repoRepository.findSliceBy(pageable);
-    HttpHeaders headers = PaginationUtil.generateSliceHttpHeaders(slice);
+public ResponseEntity<List<YourEntity>> getAllYourEntities(Pageable pageable) {
+    Slice<YourEntity> slice = yourEntityRepository.findSliceBy(pageable);
+    HttpHeaders headers = SliceUtil.generateSliceHttpHeaders(ServletUriComponentsBuilder.fromCurrentRequest(), slice);
     return new ResponseEntity<>(slice.getContent(), headers, HttpStatus.OK);
 }
-```
-
-* Define new view model in `entity.controller.js`
-
-```js
-vm.hasNextPage = false;
-```
-
-* Extract HTTP header value from response and assign it to view model in
-
-```js
-function onSuccess(data, headers) {
-    vm.hasNextPage = headers('X-Has-Next-Page') === "true";
-    ...
-}
-```
-
-* Use view model with infinite-scroll plugin in `<your-entities>.html`
-
-```html
-<tbody infinite-scroll="vm.loadPage(vm.page + 1)" infinite-scroll-disabled="!vm.hasNextPage">
 ```
