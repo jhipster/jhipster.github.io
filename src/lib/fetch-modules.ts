@@ -17,13 +17,12 @@ export async function fetchModules() {
     ),
   ]);
 
-  const objects = modulesList.reduce((acc, val) => {
-    if (Array.isArray(val.objects)) {
-      acc = [...acc, ...val.objects];
-    }
+  const allObjects = modulesList.flatMap((list) => list.objects ?? []);
 
-    return acc;
-  }, []);
+  // A package can have both keywords, so keep only one entry per name
+  const objects = [
+    ...new Map(allObjects.map((item) => [item.package.name, item])).values(),
+  ];
 
   objects.sort(
     (a, b) => Date.parse(b.package.date) - Date.parse(a.package.date),
