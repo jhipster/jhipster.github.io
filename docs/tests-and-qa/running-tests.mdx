@@ -32,7 +32,7 @@ All those tests will be generated in the standard Maven `src/test` folder.
 
 Integration tests are done with the Spring Test Context framework, and are located in the `src/test/java` folder. JHipster will launch a specific Spring test context, which will be re-used along all tests, as:
 
-* Your Spring beans should be stateless and thread-safe, and thus can be re-used across your different tests suites.
+* Your Spring beans should be stateless and thread-safe, and thus can be re-used across your different test suites.
 * Launching only one Spring context for all tests is a lot faster than launching a new Spring context for each test.
 
 This Spring test context will use a specific test database to run its tests:
@@ -73,7 +73,7 @@ Those tests can be run using `npm run e2e`.
 
 ## Architecture tests
 
-Architecture tests, which enforce certain constrainsts and best practices are done with [ArchUnit](https://www.archunit.org/).
+Architecture tests, which enforce certain constraints and best practices are done with [ArchUnit](https://www.archunit.org/).
 You can write your own rules to check custom constraints for your architecture at build time following the [official documentation](https://www.archunit.org/userguide/html/000_Index.html).
 
 
