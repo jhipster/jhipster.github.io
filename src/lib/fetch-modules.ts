@@ -26,7 +26,7 @@ export async function fetchModules() {
   }, []);
 
   objects.sort(
-    (a, b) => Date.parse(b.package.date) - Date.parse(a.package.date),
+    (a: any, b: any) => Date.parse(b.package.date) - Date.parse(a.package.date),
   );
 
   return {

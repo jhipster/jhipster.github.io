@@ -1,4 +1,4 @@
-import type { LoadContext } from '@docusaurus/types';
+import type { LoadContext, Plugin } from '@docusaurus/types';
 import { fetchModules } from '../lib/fetch-modules';
 
 import modulesConfig from '../data/modules-config.json';
@@ -13,7 +13,9 @@ function getModulesNames(modules: any): string[] {
   }, []);
 }
 
-export default function moduleDetailsPlugin(context: LoadContext) {
+export default function moduleDetailsPlugin(
+  context: LoadContext,
+): Plugin<string[]> {
   return {
     name: 'docusaurus-module-details',
     async loadContent() {
