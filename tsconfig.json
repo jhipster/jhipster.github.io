@@ -3,7 +3,12 @@
   "extends": "@docusaurus/tsconfig",
   "compilerOptions": {
     "target": "ESNext",
-    "baseUrl": ".",
+    // Unset the "baseUrl" inherited from @docusaurus/tsconfig (option removed in TypeScript 7).
+    // "baseUrl" and "paths" can be dropped with Docusaurus 4.
+    "baseUrl": null,
+    "paths": {
+      "@site/*": ["./*"]
+    },
     "types": ["docusaurus-plugin-sass"]
   }
 }
