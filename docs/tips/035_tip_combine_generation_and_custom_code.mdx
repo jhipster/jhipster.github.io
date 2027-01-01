@@ -134,7 +134,7 @@ interface IFooService {
 Step 2: Extension through Composition
 ```
 @Service
-@Qualifier("entended") 
+@Qualifier("extended") 
 public class ExtendedFooService implements FooService{
     private final FooService existingFooService;
     private final ExtendedFooRepository extendedFooRepository; // For new repository functionality
