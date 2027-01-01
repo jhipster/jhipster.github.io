@@ -153,7 +153,7 @@ export default function VideoTutorial() {
           <p>
             <a href="https://x.com/juliendubois">Julien Dubois</a> presents
             about JHipster at{' '}
-            <a href="DawsCon">https://www.dawsoncollege.qc.ca/dawscon/</a>.
+            <a href="https://www.dawsoncollege.qc.ca/dawscon/">DawsCon</a>.
           </p>
           <p>Streamed live on Jan 15, 2021</p>
         </ContentMediaCard>
