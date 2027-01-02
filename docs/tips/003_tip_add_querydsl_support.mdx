@@ -146,7 +146,7 @@ public class NameResourceIntTest {
     @PostConstruct
     public void setup() {
         MockitoAnnotations.initMocks(this);
-        NameResource nameResource = new nameResource(nameRepository);
+        NameResource nameResource = new NameResource(nameRepository);
         this.restNameMockMvc = MockMvcBuilders.standaloneSetup(nameResource)
             .setCustomArgumentResolvers(pageableArgumentResolver, querydslPredicateArgumentResolver)
             .setMessageConverters(jacksonMessageConverter).build();
