@@ -179,7 +179,7 @@ this.alerts.push(
 ## Using Angular CLI
 
 Angular CLI is used to build and test JHipster applications. 
-However, we added a custom webpack configuration file in order to improve the developer experience by adding BrowserSync, ESLint (Angular CLI is still on TSLint for now), merging JSON translation files and add notifications when build has completed or failed.
+JHipster adds custom esbuild plugins to the Angular CLI build, for example to merge the JSON translation files. Code is linted with [ESLint](https://eslint.org/), using `npm run lint`.
 
 ### Overview
 
