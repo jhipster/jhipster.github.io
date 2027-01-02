@@ -472,7 +472,7 @@ Do not use  `@MapsId` when:
 For example:
 
 ```
-class Car{ @OneToOne @JoinColumn(name="current_driver_id") Driver currentDriver} // car can be drived by another driver in future
+class Car{ @OneToOne @JoinColumn(name="current_driver_id") Driver currentDriver} // car can be driven by another driver in future
 class Driver{@OneToOne(mappedBy = "currentDriver") Car drivingCar} // driver drives another car in future
 ```
 Both car and driver association value may change in future.

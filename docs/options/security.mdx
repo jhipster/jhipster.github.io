@@ -525,7 +525,7 @@ To prevent this JHipster provides a dedicated mechanism to mitigate leakage of i
 * checking if the message contain potential package names (e.g. `java.` or `.org`) and replacing the message with a generic one (e.g. `Unexpected runtime exception`)
 
 The logs still contain the detailed exception so you can still identify the real issue while an attacker from the outside is not able to 
-gain valuable technical details by miusing your api.
+gain valuable technical details by misusing your api.
 
 In case you need to modify the logic (e.g. the message still contains technical details but was not detected) you can do so by 
 adding the required logic to the `prepare` method in `ExceptionTranslator.java`  

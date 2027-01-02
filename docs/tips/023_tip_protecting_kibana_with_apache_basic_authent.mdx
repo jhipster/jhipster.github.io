@@ -29,7 +29,7 @@ If you don’t want SSL, here is the file **000-default.conf**
 Edit the file and in the virtualhost 443 or 80 section paste this :
 
 ```
-# Proxying kibana listenning on the port 5601 
+# Proxying kibana listening on the port 5601 
 ProxyPreserveHost On
 ProxyRequests On
 ProxyPass / http://localhost:5601/
@@ -59,7 +59,7 @@ htpasswd /etc/apache2/.htpasswd your_user
 
 ## Activating SSL
 
-Follow the tutorial (you can select the ditros) :  [Let's encrypt - Certbot](https://certbot.eff.org/)
+Follow the tutorial (you can select the distro) :  [Let's encrypt - Certbot](https://certbot.eff.org/)
 
 Certbot will take care of the SSL configuration in Apache automatically for you 
 
