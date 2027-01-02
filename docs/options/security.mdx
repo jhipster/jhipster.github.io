@@ -268,6 +268,13 @@ export CYPRESS_E2E_USERNAME=<your-username>
 export CYPRESS_E2E_PASSWORD=<your-password>
 ```
 
+If you use Playwright, set the same variables without the `CYPRESS_` prefix:
+
+```shell
+export E2E_USERNAME=<your-username>
+export E2E_PASSWORD=<your-password>
+```
+
 _Note_: Auth0 requires a user to provide authorization consent on the first login. Consent flow is currently not handled in the Cypress test suite. To mitigate the issue, you can use a user account that has already granted consent to authorize application access via interactive login.
 
 #### Use Environment Variables
@@ -388,7 +395,12 @@ export CYPRESS_E2E_USERNAME=<your-username>
 export CYPRESS_E2E_PASSWORD=<your-password>
 ```
 
-If you're using Protractor, remove the `CYPRESS_` prefix.
+If you use Playwright, set the same variables without the `CYPRESS_` prefix:
+
+```shell
+export E2E_USERNAME=<your-username>
+export E2E_PASSWORD=<your-password>
+```
 
 #### Use Environment Variables
 

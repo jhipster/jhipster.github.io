@@ -14,8 +14,7 @@
     { "label": "SASS", "image": "/images/logo/svg/sass.svg" },
     { "label": "Browsersync", "image": "/images/logo/svg/browsersync.svg" },
     { "label": "Jest", "image": "/images/logo/svg/jest.svg" },
-    { "label": "CyPress", "image": "/images/logo/svg/cypress.svg" },
-    { "label": "Protractor", "image": "/images/logo/icons/protractor.png" }
+    { "label": "CyPress", "image": "/images/logo/svg/cypress.svg" }
   ],
   "serverSide": [
     { "label": "Spring Boot", "image": "/images/logo/svg/spring-boot.svg" },

@@ -18,7 +18,7 @@ Optionally, JHipster can also generate:
 
 * Performance tests with [Gatling](http://gatling.io/).
 * Behaviour-driven tests with [Cucumber](https://cucumber.io/).
-* Angular/React/Vue integration tests with [Cypress](https://www.cypress.io/) or [Protractor](https://angular.github.io/protractor/#/).
+* Angular/React/Vue integration tests with [Cypress](https://www.cypress.io/) or [Playwright](https://playwright.dev/).
 
 We have two goals in generating those tests:
 
@@ -51,7 +51,7 @@ Those tests can be run directly in your IDE, by right-clicking on each test clas
 
 ## UI tests
 
-UI tests come in two flavors with JHipster: unit tests with Jest, and integration tests with Protractor. Only Jest is provided by default, but if you want to have a good test coverage of your application, we recommend that you use both tools together.
+UI tests come in two flavors with JHipster: unit tests with Jest, and integration tests with Cypress or Playwright. Only Jest is provided by default, but if you want to have a good test coverage of your application, we recommend that you use both types of tests together.
 
 ### Jest
 
@@ -62,13 +62,18 @@ Those tests will mock up the access to the application's REST endpoints, so you 
 * Those tests can be run using `npm test`.
 * Tip: if you want to focus on a single test change the module description from `describe('...', function() {` to `fdescribe('...', function() {` and Jest will run this test only.
 
-### Cypress/Protractor
+### Cypress/Playwright
 
-UI integration tests are done with [Cypress](https://www.cypress.io/) or [Protractor](https://angular.github.io/protractor/#/), and are located in the `src/test/javascript/e2e` folder.
+UI integration tests are done with [Cypress](https://www.cypress.io/) or [Playwright](https://playwright.dev/), and are located in the `src/test/javascript/cypress/e2e` or `src/test/javascript/playwright/e2e` folder.
 
 Those tests will launch a Web browser and use the application like a real user would do, so you need to have a real application running, with its database set-up.
 
 Those tests can be run using `npm run e2e`.
+
+If you selected both Cypress and Playwright, `npm run e2e` only runs one of the two test suites. Run both of them explicitly:
+
+* `npm run e2e:cypress` for the Cypress tests
+* `npm run e2e:playwright` for the Playwright tests
 
 
 ## Architecture tests
