@@ -30,7 +30,7 @@ To setup a JHipster project in Jenkins, use the following configuration:
         mvn spring-boot:run &
         bootPid=$!
         sleep 30s
-        gulp itest
+        npm run e2e:headless
         kill $bootPid
 * Post-build Actions
     * Publish JUnit test result report / Test Report XMLs: `build/test-results/*.xml`
@@ -52,7 +52,7 @@ To setup a JHipster project in Jenkins, use the following configuration:
         ./gradlew bootRun &
         bootPid=$!
         sleep 30s
-        gulp itest
+        npm run e2e:headless
         kill $bootPid
 * Post-build Actions
     * Publish JUnit test result report / Test Report XMLs: `build/test-results/*.xml`
